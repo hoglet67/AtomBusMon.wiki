@@ -5,7 +5,7 @@ This project is a In-Circuit Emulator for the 6502, 65C02, Z80, 6809 and 6809E p
 It uses an off-the-shelf hardware platform, a GODIL, which can be purchased here:
 https://shop.trenz-electronic.de/en/TE0261-00-GODIL40_XC3S250E-DIL-FPGA-module-40-pin-DIL
 
-[[images/GODIL/godil_1.jpg]]
+[[images/godil/godil_1.jpg]]
 
 The GODIL includes a Xilinx XC3S250E FPGA, SPI FLASH ROM, power supply regulators and  3.3V-to-5V level shifters, all in a 40-pin DIL Package.
 
@@ -17,9 +17,9 @@ There are three versions of the In-Circuit Emulator, for the three processor fam
 - ICE-T09 targets the 6809 and 6809E
 
 Here's a picture of the ICE-T65 installed in a BBC Micro:
-[[images/6502/daves_beeb_1.jpg]]
-[[images/6502/daves_beeb_2.jpg]]
-[[images/6502/daves_beeb_8.jpg]]
+[[images/6502/dave_beeb_1.jpg]]
+[[images/6502/dave_beeb_2.jpg]]
+[[images/6502/dave_beeb_8.jpg]]
 
 Within the ICE, there are the following components:
 - reclocking logic
