@@ -154,7 +154,7 @@ Watchpoints are less intrusive; the emulator remains in running mode, and the pr
 Multiple types of break point and watch points can be combined on the same address. For example, a memory read watchpoint might be combined with a memory write breakpoint. If there is any ambiguity, then a breakpoint will take precedence over a watch point of the same type.
 
 Breakpoints and Watchpoints can optionally be qualified by a trigger code, which is a function of the two external trigger inputs:
-`
+```
 Trigger Codes:
     0 = Never
     1 = ~T0 and ~T1
@@ -172,14 +172,14 @@ Trigger Codes:
     D = ~T0 or T1
     E = T0 or T1
     F = Always
-`
+```
 This can be manipulated with the trig command.
 
 **breakrm (breakr)**
 
 Sets a memory read breakpoint on an address, or range of addresses.
 
-_Usage: breakr <address> [ <address mask> [ <trigger condition> ]]_
+_Usage: breakr \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
 
 This is triggered when the host memory read address ANDed with <address mask> matches <address>, and <trigger condition> is valid.
 
@@ -191,7 +191,7 @@ If <trigger condition> is omitted if defaults to F (trigger always).
 
 Sets a memory write breakpoint on an address, or range of addresses
 
-_Usage: breakw <address> [ <address mask> [ <trigger condition> ]]_
+_Usage: breakw \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
 
 This is triggered when the host memory write address ANDed with <address mask> matches <address>, and <trigger condition> is valid.
 
@@ -203,7 +203,7 @@ If <trigger condition> is omitted if defaults to F (trigger always).
 
 Sets an instruction execute breakpoint on an address, or range of addresses
 
-_Usage: break <address> [ <address mask> [ <trigger condition> ]]_
+_Usage: break \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
 
 This is triggered when the the address of an opcode fetch ANDed with <address mask> matches <address>, and <trigger condition> is valid.
 
@@ -215,7 +215,7 @@ If <trigger condition> is omitted if defaults to F (trigger always).
 
 Removes a breakpoint or watchpoint.
 
-_Usage: cl [ <number> | <address> ]_
+_Usage: cl \[ \<number\> | \<address\> \]_
 
 The clear command can be used in three ways:
 * with no arguments, it will clear the first breakpoint as listed by bl
@@ -228,7 +228,7 @@ When a breakpoint is removed from the middle of the list, the remaining breakpoi
 
 Resumes execution of the target code by switching the emulator back to running mode.
 
-_Usage: c [ <reset> ]_
+_Usage: c \[ \<reset\> \]_
 
 If <reset> is non-zero, then the reset line on the processor will be asserted for approx 100us before execution is resumed.
 
