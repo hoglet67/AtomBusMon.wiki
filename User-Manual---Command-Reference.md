@@ -460,6 +460,7 @@ Tracing disabled
 Stepping 10 instructions
 00.000173: FF48 : BPL FF41    
 >>
+```
 
 ## trigger (tri)
 
