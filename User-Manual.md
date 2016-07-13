@@ -181,7 +181,7 @@ Sets a memory read breakpoint on an address, or range of addresses.
 
 _Usage: breakr \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
 
-This is triggered when the host memory read address ANDed with \<address mask\> matches <address>, and \<trigger condition\> is valid.
+This is triggered when the host memory read address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
 If \<address mask\> is omitted, it defaults to FFFF.
 
