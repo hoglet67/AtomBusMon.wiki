@@ -1,6 +1,6 @@
-## Generic Commands
+# Generic Commands
 
-### blist (bl)
+## blist (bl)
 
 List all break points and watch points.
 
@@ -57,7 +57,7 @@ Trigger Codes:
 ```
 This can be manipulated with the trig command.
 
-### breakrm (breakr)
+## breakrm (breakr)
 
 Sets a memory read breakpoint on an address, or range of addresses.
 
@@ -69,7 +69,7 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
  
-### breakwm (breakw)
+## breakwm (breakw)
 
 Sets a memory write breakpoint on an address, or range of addresses
 
@@ -81,7 +81,7 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
 
-### breakx (break)
+## breakx (break)
 
 Sets an instruction execute breakpoint on an address, or range of addresses
 
@@ -93,20 +93,19 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
 
-### clear (cl)
+## clear (cl)
 
 Removes a breakpoint or watchpoint.
 
-_Usage: cl \[ \<number\> | \<address\> \]_
+_Usage: cl \<number\> | \<address\>
 
-The clear command can be used in three ways:
-* with no arguments, it will clear the first breakpoint as listed by bl
+The clear command can be used in two ways:
 * with a number (e.g. 0-7) it will clear the breakpoint with this number as listed by bl
 * with an address (e.g. FF3F) it will clear the breakpoint with this number as listed by bl
 
 When a breakpoint is removed from the middle of the list, the remaining breakpoints are shuffled up so there is no gap.
 
-### continue
+## continue
 
 Resumes execution of the target code by switching the emulator back to running mode.
 
@@ -114,37 +113,133 @@ _Usage: c \[ \<reset\> \]_
 
 If <reset> is non-zero, then the reset line on the processor will be asserted for approx 100us before execution is resumed.
 
-### crc
+## crc (crc)
 
-### dis
+Calculates a CRC over a block of host memory.
 
-### fill
+_Usage: crc \<start address\> \<end address\>
 
-### help
+\<start address\> and \<end address\> are inclusive.
 
-### mem
+The CRC polynomial is the standard "Acorn Atom" CRC-16 polynomial. 
 
-### rdm
+Example:
+```
+>> crc c000 cfff 
+crc: D67D
+>>
+```
+D67D is well-known in the Acorn Atom community as the CRC for Atom Basic.
 
-### regs
+## dis (d)
 
-### reset
+Disassembles the next 10 instruction in host memory.
 
-### step
+_Usage: d \[ \<start address\> \]
 
-### test
+If the start address is omitted \<start address\>, the disassembly will continue from the end of the previous disassembly, if there was one, or the current value of the program counter register.
 
-### trace
+Example:
+>> d c2b2
+C2B2 : LDA #29     
+C2B4 : STA 12      
+C2B6 : LDA #0D     
+C2B8 : LDY 12      
+C2BA : STY 0E      
+C2BC : LDY #00     
+C2BE : STY 0D      
+C2C0 : STA (0D),Y  
+C2C2 : LDA #FF     
+C2C4 : INY         
+>> d
+C2C5 : STA (0D),Y  
+C2C7 : INY         
+C2C8 : STY 0D      
+C2CA : LDA #08     
+C2CC : STA 0321    
+C2CF : LDA #3E     
+C2D1 : CLD         
+C2D2 : JSR CD0F    
+C2D5 : LDX #01     
+C2D7 : STX 06 
+```
 
-### trigger
+## fill (f)
 
-### watchrm
+Fills a block of host memory with a fixed value.
 
-### watchwm
+_Usage: crc \<start address\> \<end address\> \<value\>
 
-### watchx
+\<start address\> and \<end address\> are inclusive.
 
-### wrm
+Example:
+```
+>> f 8000 81ff 01
+Wr: 8000 to 81FF = 01
+>> 
+```
+This fills the Atom's screen memory with the character code for 'A'.
+
+## help (h)
+
+This displays the emulator name, version, build date and list of commands.
+
+There are no arguments to this command.
+
+Example:
+>> h
+ICE-T65 In-Circuit Emulator version 0.72
+Compiled at 13:40:03 on Nov 15 2015
+8 watches/breakpoints implemented
+Commands:
+    help
+    continue
+    regs
+    dis
+    fill
+    crc
+    mem
+    rdm
+    wrm
+    test
+    reset
+    step
+    trace
+    blist
+    breakx
+    watchx
+    breakrm
+    watchrm
+    breakwm
+    watchwm
+    clear
+    trigger
+>> 
+```
+
+## mem (m)
+
+## rdm (rd)
+
+## regs (r)
+
+## reset (res)
+
+## step (s)
+
+## test (t)
+
+## trace (tr)
+
+## trigger (tri)
+
+## watchrm (watchr)
+
+## watchwm (watchw)
+
+## watchx (watch)
+
+## wrm (wr)
 
 ## 6502 specific commands
 
