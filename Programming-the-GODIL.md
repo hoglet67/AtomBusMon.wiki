@@ -41,34 +41,31 @@ By following these steps, you avoid ever accidentally shorting an output to powe
 
 ### Programming the GODIL with iMPACT
 
-In iMPACT, programming the FLASH involves:
+Start iMPACT:
+```
+source /opt/Xilinx/14.7/ISE_DS/settings32.sh;
+impact
+```
 
-- Double click on "Boundary Scan"
+In the iMPACT GUI:
 
-- Right click the select "Initialize Scan Chain"
-
-- Click OK on the "Device Programming Properties" dialog
-
-- Double click on the little box above the Green Xilinx Chip that is labelled SPI/BPI
-
-- Select the .mcs file you want to program
-
-- You should then get a "Select Attached SPI/BPI Dialog", make sure the following are selected, then click OK
--- SPI PROM
--- M25P16
--- Data Width: 1
-
-- Single click on the SPI/BPI box - it should turn green, and on the left you should now see the following options:
--- Program
--- Verify
--- Erase
--- Blank Check
--- Readback
--- Get Device Checksum
--- Read Device Status
-
-- Double clock on Program
-
-- Click OK in the "Programming Properties" dialog (the defaults are fine)
-
-- You should now see a progress dialog, and depending on the size of the .mcs file, between 1 min and 10 mins later, it should say "Programming Successful"
+* Hit cancel to abort the "New iMPACT Project" wizard
+* Double click on "Boundary Scan"
+* Right click then select "Initialize Chain"
+* Click OK to close the "Device Programming Properties" dialog
+* Double click on the little box above the Green Xilinx Chip that is labelled SPI/BPI
+* Browse the releases folder and select the .mcs file you want to program
+* You should then get a "Select Attached SPI/BPI Dialog"
+* Select SPI PROM - M25P16
+* Single click on the SPI/BPI box - it should turn green, and on the left you should now see the following options:
+** Program
+** Verify
+** Erase
+** Blank Check
+** Readback
+** Get Device Checksum
+** Read Device Status
+* Double clock on Program
+* Click OK in the "Device Programming Properties" dialogue (the defaults are fine)
+* You should now see a progress dialogue, and programming should take about 1 minute
+* At the end you should get a "Program Successful" message
