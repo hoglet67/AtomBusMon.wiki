@@ -1,0 +1,41 @@
+ICE T65 is the version of the ICE that supports the 6502 and 65C02 cores.
+
+
+The top level Xilinx project for this design is here:
+https://github.com/hoglet67/AtomBusMon/blob/master/AtomCpuMon.xise
+
+The top level VHDL module for this ICE is here:
+https://github.com/hoglet67/AtomBusMon/blob/master/src/AtomCpuMon.vhd
+
+Currently choice of 6502 (T65) or 65C02 (AlanD) core is a compile time option:
+```
+    generic (
+       UseT65Core    : boolean := true;
+       UseAlanDCore  : boolean := false
+       );
+```
+https://github.com/hoglet67/AtomBusMon/blob/master/src/AtomCpuMon.vhd#L26
+
+This has been tested in the following systems:
+- Acorn Atom (original version)
+- Acorn Atom (2015 version)
+- Acorn BBC Model B
+- Acorn Electron
+- OHIO Superboard II
+
+### Acorn Atom (2015)
+
+Some photos of ICE-T65 in use on an Acorn Atom:
+[[images/6502/dave_newatom_1.jpg]]
+[[images/6502/dave_newatom_1.jpg]]
+[[images/6502/roland_newatom_1.jpg]]
+
+### Acorn BBC Model B
+[[images/6502/dave_beeb_1.jpg]]
+[[images/6502/dave_beeb_2.jpg]]
+[[images/6502/dave_beeb_3.jpg]]
+[[images/6502/dave_beeb_4.jpg]]
+[[images/6502/dave_beeb_5.jpg]]
+[[images/6502/dave_beeb_6.jpg]]
+[[images/6502/dave_beeb_7.jpg]]
+[[images/6502/dave_beeb_8.jpg]]
