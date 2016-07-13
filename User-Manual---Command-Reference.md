@@ -349,7 +349,7 @@ In this example, you can see the program counter is set to FF3F, which is the 65
 
 Single steps one or more instructions.
 
-_Usage: rd \[ \<number of instructions\> \]_
+_Usage: s \[ \<number of instructions\> \]_
 
 If \<number of instructions\> is omitted, the last specified value will be reused.
 
@@ -428,6 +428,7 @@ Memory test: Fixed FF: failed: 8 errors
 ## trace (tr)
 
 Controls the frequency of instruction logging produced by the step command.
+
 _Usage: tr \[ \<number of instructions\> \]_
 
 A value of zero will disable instruction logging.
@@ -464,13 +465,100 @@ Stepping 10 instructions
 
 ## trigger (tri)
 
+Updates the trigger condition associated with the breakpoint/watchpoint.
+
+_Usage: tr \[ \<breakpoint number\> <trigger condition\>_ \]
+
+Example:
+```
+>> break c2b2
+Ex Brkpt set at C2B2
+>> bl
+0: C2B2 mask FFFF: Ex Brkpt (trigger: Always)
+>> tri 0 0
+>> bl
+0: C2B2 mask FFFF: Ex Brkpt (trigger: Never)
+>> tri 0 6
+>> bl
+0: C2B2 mask FFFF: Ex Brkpt (trigger: T0 xor T1)
+```
+Setting the trigger condition to 0 can be used to temporarily disable a breakpoint.
+
+Lists available trigger conditions.
+
+_Usage: tr_
+
+Example:
+```
+>> tri
+Trigger Codes:
+    0 = Never
+    1 = ~T0 and ~T1
+    2 = T0 and ~T1
+    3 = ~T1
+    4 = ~T0 and T1
+    5 = ~T0
+    6 = T0 xor T1
+    7 = ~T0 or ~T1
+    8 = T0 and T1
+    9 = T0 xnor T1
+    A = T0
+    B = T0 or ~T1
+    C = T1
+    D = ~T0 or T1
+    E = T0 or T1
+    F = Always
+>> 
+```
+T0 and T1 refer to external trigger input pins on the GODIL.
+
 ## watchrm (watchr)
 
+Sets a memory read watchpoint on an address, or range of addresses.
+
+_Usage: watchr \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+
+This is triggered when the host memory read address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
+
+If \<address mask\> is omitted, it defaults to FFFF.
+
+If \<trigger condition\> is omitted if defaults to F (trigger always).
+ 
 ## watchwm (watchw)
+
+Sets a memory write watchpoint on an address, or range of addresses
+
+_Usage: watchw \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+
+This is triggered when the host memory write address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
+
+If \<address mask\> is omitted, it defaults to FFFF.
+
+If \<trigger condition\> is omitted if defaults to F (trigger always).
 
 ## watchx (watch)
 
+Sets an instruction execute watchpoint on an address, or range of addresses
+
+_Usage: watch \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+
+This is triggered when the the address of an opcode fetch ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
+
+If \<address mask\> is omitted, it defaults to FFFF.
+
+If \<trigger condition\> is omitted if defaults to F (trigger always).
 ## wrm (wr)
+
+Writes a single host memory address.
+
+_Usage: wr \<address\> \<value\>_
+
+Example:
+```
+>> wr b002 e3
+Wr: B002 = E3
+>>
+```
 
 ## 6502 specific commands
 
