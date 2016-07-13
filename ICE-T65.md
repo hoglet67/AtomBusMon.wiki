@@ -25,9 +25,13 @@ This has been tested in the following systems:
 
 ### Acorn Atom (2015)
 
-Some photos of ICE-T65 in use on an Acorn Atom (2015 version):
+Some photos of ICE-T65 in use on an Acorn Atom (2015 version).
+
+The ICE-T65 is on the left; the 2015 Atom also uses a GODIL for the video system (on the right):
 [[images/6502/dave_newatom_1.jpg]]
-[[images/6502/dave_newatom_1.jpg]]
+Here's a closer look at the ICE-T65 GODIL.
+[[images/6502/dave_newatom_2.jpg]]
+Here's another stardot member (Roland) using ICE-T65 for debugging
 [[images/6502/roland_atom_1.jpg]]
 
 ### Acorn BBC Model B
