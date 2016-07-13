@@ -1,6 +1,8 @@
 ### Purchasing a Xilinx Platform Cable
 
-To program the GODIL, it's best to purchase a Xilinx USB Platform Cable. There are Chinese clones available on eBay for approx £20 that work perfectly well:
+To program the GODIL, it's best to purchase a Xilinx USB Platform Cable.
+
+There are Chinese clones available on eBay for approx £20 that work perfectly well:
 * http://www.ebay.co.uk/itm/Xilinx-Platform-USB-Download-Cable-Jtag-Programmer-for-FPGA-CPLD-C-Mod-XC2C64A-/390809680232
 
 [[images/godil/xilinx_cable.jpg]]
