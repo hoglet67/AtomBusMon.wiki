@@ -12,7 +12,7 @@ Hardware
 * [[ICE-6809]]
 
 User Manual
-* [[User Manual - Introduction]]
+* [Introduction[User Manual - Introduction]]
 * [[User Manual - Getting Started]]
 * [[User Manual - Command Reference]]
 
