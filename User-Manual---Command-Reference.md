@@ -1,7 +1,43 @@
+# Table of Contents
+
+[Generic Commands](#generic-commands)
+* [blist (bl)](#blist-bl)
+* [breakrm (breakr)](#breakrm-breakr)
+* [breakwm (breakw)](#breakwm-breakw)
+* [breakx (break)](#breakx-break)
+* [clear (cl)](#clear-cl)
+* [continue (c)](#continue-c)
+* [crc (crc)](#crc-crc)
+* [dis (d)](#dis-d)
+* [fill (f)](#fill-f)
+* [help (h)](#help-h)
+* [mem (m)](#mem-m)
+* [rdm (rd)](#rdm-rd)
+* [regs (r)](#regs-r)
+* [reset (res)](#reset-res)
+* [step (s)](step-s)
+* [test (t)](#test-t)
+* [trace (tr)](#trace-tr)
+* [trigger (tri)](#trigger-tri)
+* [watchrm (watchr)](#watchrm-watchr)
+* [watchwm (watchw)](#watchwm-watchw)
+* [watchx (watch)](#watchx-watch)
+* [wrm (wr)](#wrm-wr)
+
+[6502 specific commands](#6502-specific-commands)
+
+[6809 specific commands](#6809-specific-commands)
+
+[Z80 specific commands](#z80-specific-commands)
+* [io (io)](#io-io)
+* [rdi (rdi)](#rdi-rdi)
+* [breakri (breakri)](#breakri-breakri)
+* [breakwi (breakwi)](#breakwi-breakwi)
+* [watchri (watchri)](#watchri-watchri)
+* [watchwi (watchwi)](#watchwi-watchwi)
+* [wri (wri)](#wri-wri)
+
 # Generic Commands
-
-  * [blist](#blist)
-
 
 ## blist (bl)
 
@@ -447,16 +483,16 @@ There are no 6809 specific commands,
 
 The following additional commands relate to the Z80's seperate IO space commands:
 
-### io (io)
+## io (io)
 
-### rdi (rdi)
+## rdi (rdi)
 
-### breakri (breakri)
+## breakri (breakri)
 
-### breakwi (breakwi)
+## breakwi (breakwi)
 
-### watchri (watchri)
+## watchri (watchri)
 
-### watchwi (watchwi)
+## watchwi (watchwi)
 
-### wri (wri)
+## wri (wri)
