@@ -11,8 +11,10 @@ Hardware
 * [[ICE-T80]]
 * [[ICE-6809]]
 
-User Documentation
-* [[User Manual]]
+User Manual
+* [[User Manual - Introduction]]
+* [[User Manual - Getting Started]]
+* [[User Manual - Command Reference]]
 
 Hardware design notes
 * [[Block Diagram]]
