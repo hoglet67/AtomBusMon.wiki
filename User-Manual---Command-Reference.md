@@ -261,7 +261,7 @@ Commands:
 
 Dumps a block 256 bytes of host memory in hex and ascii.
 
-_Usage: d \[ \<start address\> \]_
+_Usage: m \[ \<start address\> \]_
 
 If the start address is omitted \<start address\>, the dump will continue from the end of the previous dump, if there was one, or the current value of the program counter register.
 
@@ -484,9 +484,7 @@ Ex Brkpt set at C2B2
 ```
 Setting the trigger condition to 0 can be used to temporarily disable a breakpoint.
 
-Lists available trigger conditions.
-
-_Usage: tr_
+Omitting all the arguments lists the  available trigger conditions.
 
 Example:
 ```
@@ -547,6 +545,7 @@ This is triggered when the the address of an opcode fetch ANDed with \<address m
 If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
+
 ## wrm (wr)
 
 Writes a single host memory address.
@@ -570,18 +569,49 @@ There are no 6809 specific commands,
 
 ## Z80 specific commands
 
-The following additional commands relate to the Z80's seperate IO space commands:
+The following additional commands relate to the Z80's seperate IO space commands.
+
+There usage is identical to the  equivalent memory space commands.
 
 ## io (io)
 
+Dumps a block 256 bytes of host IO space in hex and ascii.
+
+_Usage: io \[ \<start address\> \]_
+
 ## rdi (rdi)
+
+Reads a single host IO address.
+
+_Usage: rdi \<address\> \<value\>_
 
 ## breakri (breakri)
 
+Sets an IO read breakpoint on an address, or range of addresses.
+
+_Usage: breakri \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
+
 ## breakwi (breakwi)
+
+Sets an IO write breakpoint on an address, or range of addresses.
+
+_Usage: breakwi \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 ## watchri (watchri)
 
+Sets an IO read watchpoint on an address, or range of addresses.
+
+_Usage: watchri \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
+
 ## watchwi (watchwi)
 
+Sets an IO write watchpoint on an address, or range of addresses.
+
+_Usage: watchwi \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+
 ## wri (wri)
+
+Writes a single host IO address.
+
+_Usage: wri \<address\> \<value\>_
+
