@@ -58,13 +58,13 @@ In the iMPACT GUI:
 * You should then get a "Select Attached SPI/BPI Dialog"
 * Select SPI PROM - M25P16
 * Single click on the SPI/BPI box - it should turn green, and on the left you should now see the following options:
-** Program
-** Verify
-** Erase
-** Blank Check
-** Readback
-** Get Device Checksum
-** Read Device Status
+  * Program
+  * Verify
+  * Erase
+  * Blank Check
+  * Readback
+  * Get Device Checksum
+  * Read Device Status
 * Double clock on Program
 * Click OK in the "Device Programming Properties" dialogue (the defaults are fine)
 * You should now see a progress dialogue, and programming should take about 1 minute
