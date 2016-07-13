@@ -1,5 +1,17 @@
 ICE T65 is the version of the ICE that supports the 6502 and 65C02 cores.
 
+### Power supply jumpers
+
+This photo clearly shows the locations of the power supply jumpers for the 6502:
+[[images/6502/dave_newatom_2.jpg]]
+
+The two black jumpers are connecting the GODIL's GND input to DIL pins 1 and 21.
+
+The red jumper is connecting the GODILs VCC input to DIL pin 8.
+
+The jumpers in the top left corner connect to the serial-USB cable.
+
+### ICE-T65 Xilinx Design
 
 The top level Xilinx project for this design is here:
 https://github.com/hoglet67/AtomBusMon/blob/master/AtomCpuMon.xise
@@ -16,12 +28,15 @@ Currently choice of 6502 (T65) or 65C02 (AlanD) core is a compile time option:
 ```
 https://github.com/hoglet67/AtomBusMon/blob/master/src/AtomCpuMon.vhd#L26
 
-This has been tested in the following systems:
+### Testing
+
+ICE-T65 has been tested in the following systems:
 - Acorn Atom (original version)
 - Acorn Atom (2015 version)
 - Acorn BBC Model B
 - Acorn Electron
 - OHIO Superboard II
+- Apple II
 
 ### Acorn Atom (2015)
 
