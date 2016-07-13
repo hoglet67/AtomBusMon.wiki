@@ -13,7 +13,7 @@ This core passes Klaus Dormann's 6502 and 65C02 test suites.
 
 ### Z80 Core
 
-We use the T80 core as a Z80 core. This was started in 2002 by Daniel Wallner. It's currently maintained by Wolfgang and MikeJ from http://www.fpgaarcade.com.
+We use the T80 core as a Z80 core. This was started in 2002 by Daniel Wallner. It's currently maintained by  MikeJ from http://www.fpgaarcade.com.
 * http://svn.fpgaarcade.com/viewvc/ReplayPub/hw/replay/cores/lib/cpu/t80/
 
 The username/password is published on this page: http://svn.fpgaarcade.com.
