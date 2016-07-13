@@ -181,11 +181,11 @@ Sets a memory read breakpoint on an address, or range of addresses.
 
 _Usage: breakr \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
 
-This is triggered when the host memory read address ANDed with <address mask> matches <address>, and <trigger condition> is valid.
+This is triggered when the host memory read address ANDed with \<address mask\> matches <address>, and \<trigger condition\> is valid.
 
-If <address mask> is omitted, it defaults to FFFF.
+If \<address mask\> is omitted, it defaults to FFFF.
 
-If <trigger condition> is omitted if defaults to F (trigger always).
+If \<trigger condition\> is omitted if defaults to F (trigger always).
  
 **breakwm (breakw)**
 
@@ -193,11 +193,11 @@ Sets a memory write breakpoint on an address, or range of addresses
 
 _Usage: breakw \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
 
-This is triggered when the host memory write address ANDed with <address mask> matches <address>, and <trigger condition> is valid.
+This is triggered when the host memory write address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
-If <address mask> is omitted, it defaults to FFFF.
+If \<address mask\> is omitted, it defaults to FFFF.
 
-If <trigger condition> is omitted if defaults to F (trigger always).
+If \<trigger condition\> is omitted if defaults to F (trigger always).
 
 **breakx (break)**
 
@@ -205,11 +205,11 @@ Sets an instruction execute breakpoint on an address, or range of addresses
 
 _Usage: break \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
 
-This is triggered when the the address of an opcode fetch ANDed with <address mask> matches <address>, and <trigger condition> is valid.
+This is triggered when the the address of an opcode fetch ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
-If <address mask> is omitted, it defaults to FFFF.
+If \<address mask\> is omitted, it defaults to FFFF.
 
-If <trigger condition> is omitted if defaults to F (trigger always).
+If \<trigger condition\> is omitted if defaults to F (trigger always).
 
 **clear (cl)**
 
