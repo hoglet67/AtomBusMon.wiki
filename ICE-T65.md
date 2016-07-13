@@ -9,7 +9,10 @@ The two black jumpers are connecting the GODIL's GND input to DIL pins 1 and 21.
 
 The red jumper is connecting the GODILs VCC input to DIL pin 8.
 
-The jumpers in the top left corner connect to the serial-USB cable.
+The jumpers in the top left corner connect to the serial-USB cable:
+* White is GND
+* Green is TxD (GODIL -> PC)
+* Blue is RxD (PC -> GODIL)
 
 ### ICE-T65 Xilinx Design
 
