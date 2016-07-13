@@ -1,6 +1,6 @@
 ### Overview
 
-This project is a In-Circuit Emulator for the 6502, 65C02, Z80, 6809 and 6809E processors.
+This project is an open-source multi-platform In-Circuit Emulator for the 6502, 65C02, Z80, 6809 and 6809E processors.
 
 It uses an off-the-shelf hardware platform, a GODIL, which can be purchased here:
 https://shop.trenz-electronic.de/en/TE0261-00-GODIL40_XC3S250E-DIL-FPGA-module-40-pin-DIL
