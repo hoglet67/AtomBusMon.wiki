@@ -7,3 +7,8 @@
 ### Future Work
 
 * Need to update the T65 core to the latest version from Wolfgang/MikeJ at fpgaarcade
+
+* Make cycle counter a 32 bit counter, and have some way to set a non-default clock speed, and maybe toggle between cycles and seconds.
+
+* FIFO overrun detection.
+
