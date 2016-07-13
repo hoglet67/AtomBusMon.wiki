@@ -117,3 +117,115 @@ To change back to running mode, use the continue (c) command.
 CPU free running...
 ```
 ### Command Reference
+
+**blist (bl)**
+
+List all break points and watch points.
+
+There are no arguments to this command.
+
+Example:
+```
+>> bl
+0: 0080 mask FFF0: Mem Wr Watch (trigger: Always)
+1: 8000 mask FFFF: Mem Wr Brkpt (trigger: ~T0 and ~T1)
+2: B000 mask FFFC: Mem Rd Brkpt (trigger: Always)
+3: FF3F mask FFFF: Ex Brkpt (trigger: Always)
+```
+Information includes:
+- a breakpoint number which can be used in the clear command to delete the breakpoint
+- the address of the breakpoint (in hex)
+- the address mask of the breakpoint (in hex)
+- the type(s) of the breakpoint (more below)
+- the trigger condition for the breakpoint (more below)
+
+The following types of breakpoint / watchpoint exist:
+- Instruction Execute breakpoint
+- Memory Read breakpoint
+- Memory Write breakpoint
+- Instruction Execute watchpoint
+- Memory Read watchpoint
+- Memory Write watchpoint
+
+Breakpoints cause the emulator to immediately switch back to command mode, and the target processor is paused.
+
+Watchpoints are less intrusive; the emulator remains in running mode, and the processor continues execution without any interruption. An event will be written to the hardware event FIFO, which is then asynchronously. logged. The hardware event FIFO is only 512 words deep, and so injudicious use of watchpoints will result in overrun and lost events, as the serial console is much slower.
+
+Multiple types of break point and watch points can be combined on the same address. For example, a memory read watchpoint might be combined with a memory write breakpoint. If there is any ambiguity, then a breakpoint will take precedence over a watch point of the same type.
+
+Breakpoints and Watchpoints can optionally be qualified by a trigger code, which is a function of the two external trigger inputs:
+`
+Trigger Codes:
+    0 = Never
+    1 = ~T0 and ~T1
+    2 = T0 and ~T1
+    3 = ~T1
+    4 = ~T0 and T1
+    5 = ~T0
+    6 = T0 xor T1
+    7 = ~T0 or ~T1
+    8 = T0 and T1
+    9 = T0 xnor T1
+    A = T0
+    B = T0 or ~T1
+    C = T1
+    D = ~T0 or T1
+    E = T0 or T1
+    F = Always
+`
+This can be manipulated with the trig command.
+
+**breakri (breakr)**
+
+
+**breakrm (breakrm)**
+
+**breakwi (breakw)**
+
+**breakwm (breakwm)**
+
+**breakx**
+
+**clear**
+
+**continue**
+
+**crc**
+
+**dis**
+
+**fill**
+
+**help**
+
+**mem**
+
+**rdm**
+
+**regs**
+
+**reset**
+
+**step**
+
+**test**
+
+**trace**
+
+**trigger**
+
+**watchrm**
+
+**watchwm**
+
+**watchx**
+
+**wrm**
+
+### Additional Z80 commands
+
+io
+rdi
+watchri
+watchwi
+wri
