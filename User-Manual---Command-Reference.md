@@ -1,5 +1,8 @@
 # Generic Commands
 
+  * [blist](#blist)
+
+
 ## blist (bl)
 
 List all break points and watch points.
