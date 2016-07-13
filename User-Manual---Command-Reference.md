@@ -15,7 +15,7 @@
 * [rdm (rd)](#rdm-rd)
 * [regs (r)](#regs-r)
 * [reset (res)](#reset-res)
-* [step (s)](step-s)
+* [step (s)](#step-s)
 * [test (t)](#test-t)
 * [trace (tr)](#trace-tr)
 * [trigger (tri)](#trigger-tri)
