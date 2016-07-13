@@ -144,7 +144,7 @@ The clear command can be used in two ways:
 
 When a breakpoint is removed from the middle of the list, the remaining breakpoints are shuffled up so there is no gap.
 
-## continue
+## continue (c)
 
 Resumes execution of the target code by switching the emulator back to running mode.
 
