@@ -1,9 +1,5 @@
 [Introduction and Overview](Home)
 
-[[Credits and Acknowledgements]]
-
-[[Known Issues and Future work]]
-
 Hardware
 * [[Purchasing the GODIL]]
 * [[Programming the GODIL]]
@@ -24,3 +20,9 @@ Software design notes
 * [[Firmware Overview]]
 * [[Toolchain]]
 * [[Compiling firmware]]
+
+[[Links]]
+
+[[Known Issues and Future work]]
+
+[[Credits and Acknowledgements]]
