@@ -12,9 +12,10 @@ Hardware
 * [[ICE-6809]]
 
 User Manual
-* [Introduction[User Manual - Introduction]]
-* [[User Manual - Getting Started]]
-* [[User Manual - Command Reference]]
+* [[Introduction|User Manual - Introduction]]
+* [[Features|User Manual - Features]]
+* [[Getting Started|User Manual - Getting Started]]
+* [[Command Reference|User Manual - Command Reference]]
 
 Hardware design notes
 * [[Block Diagram]]
