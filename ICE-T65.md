@@ -28,7 +28,7 @@ This has been tested in the following systems:
 Some photos of ICE-T65 in use on an Acorn Atom:
 [[images/6502/dave_newatom_1.jpg]]
 [[images/6502/dave_newatom_1.jpg]]
-[[images/6502/roland_newatom_1.jpg]]
+[[images/6502/roland_atom_1.jpg]]
 
 ### Acorn BBC Model B
 [[images/6502/dave_beeb_1.jpg]]
