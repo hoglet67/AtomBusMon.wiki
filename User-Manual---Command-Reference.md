@@ -4,7 +4,7 @@
 
 List all break points and watch points.
 
-There are no arguments to this command.
+_Usage: bl_
 
 Example:
 ```
@@ -185,7 +185,7 @@ This fills the Atom's screen memory with the character code for 'A'.
 
 This displays the emulator name, version, build date and list of commands.
 
-There are no arguments to this command.
+_Usage: h_
 
 Example:
 ```
@@ -220,17 +220,207 @@ Commands:
 ```
 ## mem (m)
 
+Dumps a block 256 bytes of host memory in hex and ascii.
+
+_Usage: d \[ \<start address\> \]_
+
+If the start address is omitted \<start address\>, the dump will continue from the end of the previous dump, if there was one, or the current value of the program counter register.
+
+Example:
+```
+>> m fe00
+FE00 71 FE B0 FB A0 10 84 E6 A0 20 20 66 FE B9 00 80  q........  f....
+FE10 99 E0 7F C8 D0 F7 20 6B FE B9 00 81 99 E0 80 C8  ...... k........
+FE20 D0 F7 A0 1F A9 20 91 DE 88 10 FB 60 69 20 85 DE  ..... .....`i ..
+FE30 D0 02 E6 DF 60 88 10 19 A0 1F A5 DE D0 0B A6 DF  ....`...........
+FE40 E0 80 D0 05 68 68 4C 65 FD E9 20 85 DE B0 02 C6  ....hhLe.. .....
+FE50 DF 60 20 FB FE 08 48 D8 84 E5 86 E4 20 EA FC 68  .` ...H..... ..h
+FE60 A6 E4 A4 E5 28 60 2C 02 B0 10 FB 2C 02 B0 30 FB  ....(`,....,..0.
+FE70 60 A0 3B 18 A9 20 A2 0A 2C 01 B0 F0 08 EE 00 B0  `.;.. ..,.......
+FE80 88 CA D0 F4 4A 08 48 AD 00 B0 29 F0 8D 00 B0 68  ....J.H...)....h
+FE90 28 D0 E3 60 08 D8 86 E4 84 E5 2C 02 B0 50 05 20  (..`......,..P. 
+FEA0 71 FE 90 F6 20 8A FB 20 71 FE B0 FB 20 71 FE B0  q... .. q... q..
+FEB0 F6 98 A2 17 20 C5 FE BD E3 FE 85 E2 A9 FD 85 E3  .... ...........
+FEC0 98 6C E2 00 CA DD CB FE 90 FA 60 00 08 09 0A 0B  .l........`.....
+FED0 0C 0D 0E 0F 1E 7F 00 01 05 06 08 0E 0F 10 11 1C  ................
+FEE0 20 21 3B 44 5C 38 62 87 69 40 8D 92 7D 50 DF D2   !;D\8b.i@..}P..
+FEF0 9A A2 E2 AE C0 DF D8 D6 C8 C6 C2 48 C9 02 F0 27  ...........H...'
+>> m
+FF00 C9 03 F0 34 C5 FE F0 2E AD 0C B8 29 0E F0 27 68  ...4.......)..'h
+FF10 2C 01 B8 30 FB 8D 01 B8 48 AD 0C B8 29 F0 09 0C  ,..0....H...)...
+FF20 8D 0C B8 09 02 D0 0C A9 7F 8D 03 B8 AD 0C B8 29  ...............)
+FF30 F0 09 0E 8D 0C B8 68 60 AD 0C B8 29 F0 B0 F4 A2  ......h`...)....
+FF40 17 BD 9A FF 9D 04 02 CA 10 F7 9A 8A E8 86 EA 86  ................
+FF50 E1 86 E7 A2 33 9D EB 02 CA 10 FA A9 0A 85 FE A9  ....3...........
+FF60 8A 8D 03 B0 A9 07 8D 02 B0 2C 01 B0 50 11 AD FE  .........,..P...
+FF70 BF 29 10 F0 0A A9 83 8D FE BF 6C FE 7F EA EA 20  .)........l.... 
+FF80 D1 F7 06 0C 0F 41 43 4F 52 4E 20 41 54 4F 4D 0A  .....ACORN ATOM.
+FF90 0A 0D EA 58 84 FD 4C 00 E0 EA 00 A0 EF F8 52 FE  ...X..L.......R.
+FFA0 94 FE 6E F9 E5 FA AC C2 AC C2 EE FB 7C FC 38 FC  ..n.........|.8.
+FFB0 78 C2 85 FF 68 48 29 10 D0 06 A5 FF 48 6C 04 02  x...hH).....Hl..
+FFC0 A5 FF 28 08 6C 02 02 48 6C 00 02 6C 1A 02 6C 18  ..(.l..Hl..l..l.
+FFD0 02 6C 16 02 6C 14 02 6C 12 02 6C 10 02 6C 0E 02  .l..l..l..l..l..
+FFE0 6C 0C 02 6C 0A 02 20 E3 FF C9 0D D0 07 A9 0A 20  l..l.. ........ 
+FFF0 F4 FF A9 0D 6C 08 02 6C 06 02 C7 FF 3F FF B2 FF  ....l..l....?...
+```
+
 ## rdm (rd)
+
+Reads a single host memory address.
+
+_Usage: rd \<address\>_
+
+Example:
+```
+>> rd b002
+Rd: B002 = F7
+>> 
+```
 
 ## regs (r)
 
+Dumps the current values of the processor registers.
+
+_Usage: r_
+
+Example:
+```
+>> r
+6502 Registers:
+  A=04 X=01 Y=14 SP=00F6 PC=FE7B
+  Status: NV-B----
+>> 
+```
 ## reset (res)
+
+Resets the processor.
+
+_Usage: res_
+
+Example:
+```
+>> res
+Resetting CPU
+00.000006: FF3F : LDX #17
+>>
+```
+In this example, you can see the program counter is set to FF3F, which is the 6502 reset vector on the Acorn Atom.
 
 ## step (s)
 
+Single steps one or more instructions.
+
+_Usage: rd \[ \<number of instructions\> \]_
+
+If \<number of instructions\> is omitted, the last specified value will be reused.
+
+Example:
+```
+>> s 3
+Stepping 3 instructions
+00.000008: FF41 : LDA FF9A,X  
+00.000012: FF44 : STA 0204,X  
+00.000017: FF47 : DEX         
+>> s
+Stepping 3 instructions
+00.000019: FF48 : BPL FF41    
+00.000022: FF41 : LDA FF9A,X  
+00.000026: FF44 : STA 0204,X  
+>> 
+```
+The trace command affects the behaviour of step, by allowing the amount of logging to be reduced.
+
 ## test (t)
 
+The test command performs a destructive test of a block of host memory:
+
+_Usage: t \<start address\> \<end address\> \[ \<test mode\> \]_
+
+The optional \<test mode\> (a decimal number!) can control the type of test:
+* values 0 to 255, test with fixed data
+* value -1, test with checkerboard pattern
+* value -2, test with inverse checkerboard pattern
+* value -3, test with address pattern
+* value -4, test with inverse address pattern
+* value -5, test with pseudo random data
+
+If \<test mode\> is ommitted, a standard suite of tests is run, as can be seen in the examples below.
+
+Example:
+```
+>> t 8000 81ff
+Memory test: Fixed 55: passed
+Memory test: Fixed AA: passed
+Memory test: Fixed FF: passed
+Memory test: Fixed 00: passed
+Memory test: Checkerboard: passed
+Memory test: Inverse checkerboard: passed
+Memory test: Address pattern: passed
+Memory test: Inverse address pattern: passed
+Memory test: Random: passed
+Memory test: Random: passed
+Memory test: Random: passed
+>> test 8000 8100 -1
+Memory test: Checkerboard: passed
+>> test 8000 81ff -2
+Memory test: Inverse checkerboard: passed
+>> test 8000 81ff -3
+Memory test: Address pattern: passed
+>> test 8000 81ff -4
+Memory test: Inverse address pattern: passed
+>> test 8000 81ff -5
+Memory test: Random: passed
+>> t 8000 81ff 0
+Memory test: Fixed 00: passed
+>> t 8000 81ff 255
+Memory test: Fixed FF: passed
+>> t c000 c007 255
+Fail at C000 (Wrote: FF, Read back 3C)
+Fail at C001 (Wrote: FF, Read back 3D)
+Fail at C002 (Wrote: FF, Read back 3E)
+Fail at C003 (Wrote: FF, Read back FE)
+Fail at C004 (Wrote: FF, Read back 2D)
+Fail at C005 (Wrote: FF, Read back 2B)
+Fail at C006 (Wrote: FF, Read back C8)
+Fail at C007 (Wrote: FF, Read back 23)
+Memory test: Fixed FF: failed: 8 errors
+```
+
 ## trace (tr)
+
+Controls the frequency of instruction logging produced by the step command.
+_Usage: tr \[ \<number of instructions\> \]_
+
+A value of zero will disable instruction logging.
+
+Example:
+```
+>> tr 1
+Tracing every 1 instructions while single stepping
+>> s 10
+Stepping 10 instructions
+00.000073: FF47 : DEX         
+00.000075: FF48 : BPL FF41    
+00.000078: FF41 : LDA FF9A,X  
+00.000082: FF44 : STA 0204,X  
+00.000087: FF47 : DEX         
+00.000089: FF48 : BPL FF41    
+00.000092: FF41 : LDA FF9A,X  
+00.000096: FF44 : STA 0204,X  
+00.000101: FF47 : DEX         
+00.000103: FF48 : BPL FF41    
+>> tr 5
+Tracing every 5 instructions while single stepping
+>> s 10
+Stepping 10 instructions
+00.000120: FF41 : LDA FF9A,X  
+00.000138: FF44 : STA 0204,X  
+>> tr 0
+Tracing disabled
+>> s 10
+Stepping 10 instructions
+00.000173: FF48 : BPL FF41    
+>>
 
 ## trigger (tri)
 
