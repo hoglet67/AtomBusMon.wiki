@@ -1,7 +1,11 @@
+### Purchasing a Xilinx Platform Cable
+
 To program the GODIL, it's best to purchase a Xilinx USB Platform Cable. There are Chinese clones available on eBay for approx £20 that work perfectly well:
 * http://www.ebay.co.uk/itm/Xilinx-Platform-USB-Download-Cable-Jtag-Programmer-for-FPGA-CPLD-C-Mod-XC2C64A-/390809680232
 
 [[images/godil/xilinx_cable.jpg]]
+
+### Download the Programming Software
 
 To use the programmer, you need to download and install Xilinx ISE WebPack version 14.7 from here:
 http://www.xilinx.com/products/design-tools/ise-design-suite/ise-webpack.html
@@ -9,3 +13,60 @@ http://www.xilinx.com/products/design-tools/ise-design-suite/ise-webpack.html
 Be warned, this is a massive (~8GB) download!
 
 The Xilinx site can be very confusing - don't download the newer Vivado Design Suite, as it does not support the Spartan 3E family used on the GODILs.
+
+### Download the approriate .mcs file from the releases section:
+
+**TODO - need to add releases directory with .mcs files of latest designs**
+
+### Prepare the GODIL for Programming
+
+One consideration when changing designs in the GODIL is that the power supply pins need to change. The safest way to do this is by programming an intermediate "blank" design that configures all pins as inputs.
+
+In outline, the process is
+* Plug GODIL into a breadboard
+* Configure the GODIL jumpers appropriately to power the design that's currently programmed
+* Apply power to via these pins
+* Flash the .mcs file for the "blank" design using iMPact
+* Remove power
+* Configure the GODIL jumpers appropriately to power the new design
+* Apply power to via these pins
+* Flash the .mcs file for the new design using iMPact
+* Remove power
+* Unplug GODIL into a breadboard
+* Plug GODIL into target system
+
+By following these steps, you avoid ever accidentally shorting an output to power or ground, as the pin assignments change.
+
+### Programming the GODIL with iMPACT
+
+In iMPACT, programming the FLASH involves:
+
+- Double click on "Boundary Scan"
+
+- Right click the select "Initialize Scan Chain"
+
+- Click OK on the "Device Programming Properties" dialog
+
+- Double click on the little box above the Green Xilinx Chip that is labelled SPI/BPI
+
+- Select the .mcs file you want to program
+
+- You should then get a "Select Attached SPI/BPI Dialog", make sure the following are selected, then click OK
+-- SPI PROM
+-- M25P16
+-- Data Width: 1
+
+- Single click on the SPI/BPI box - it should turn green, and on the left you should now see the following options:
+-- Program
+-- Verify
+-- Erase
+-- Blank Check
+-- Readback
+-- Get Device Checksum
+-- Read Device Status
+
+- Double clock on Program
+
+- Click OK in the "Programming Properties" dialog (the defaults are fine)
+
+- You should now see a progress dialog, and depending on the size of the .mcs file, between 1 min and 10 mins later, it should say "Programming Successful"
