@@ -100,7 +100,7 @@ This can be manipulated with the trig command.
 
 Sets a memory read breakpoint on an address, or range of addresses.
 
-_Usage: breakr \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+_Usage: breakr \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 This is triggered when the host memory read address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
@@ -112,7 +112,7 @@ If \<trigger condition\> is omitted if defaults to F (trigger always).
 
 Sets a memory write breakpoint on an address, or range of addresses
 
-_Usage: breakw \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+_Usage: breakw \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 This is triggered when the host memory write address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
@@ -124,7 +124,7 @@ If \<trigger condition\> is omitted if defaults to F (trigger always).
 
 Sets an instruction execute breakpoint on an address, or range of addresses
 
-_Usage: break \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+_Usage: break \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 This is triggered when the the address of an opcode fetch ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
@@ -514,7 +514,7 @@ T0 and T1 refer to external trigger input pins on the GODIL.
 
 Sets a memory read watchpoint on an address, or range of addresses.
 
-_Usage: watchr \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+_Usage: watchr \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 This is triggered when the host memory read address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
@@ -526,7 +526,7 @@ If \<trigger condition\> is omitted if defaults to F (trigger always).
 
 Sets a memory write watchpoint on an address, or range of addresses
 
-_Usage: watchw \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+_Usage: watchw \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 This is triggered when the host memory write address ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
@@ -538,7 +538,7 @@ If \<trigger condition\> is omitted if defaults to F (trigger always).
 
 Sets an instruction execute watchpoint on an address, or range of addresses
 
-_Usage: watch \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+_Usage: watch \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 This is triggered when the the address of an opcode fetch ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
@@ -583,7 +583,7 @@ _Usage: io \[ \<start address\> \]_
 
 Reads a single host IO address.
 
-_Usage: rdi \<address\> \<value\>_
+_Usage: rdi \<address\>_
 
 ## breakri (breakri)
 
@@ -607,7 +607,7 @@ _Usage: watchri \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 Sets an IO write watchpoint on an address, or range of addresses.
 
-_Usage: watchwi \<address\> \[ \<address mask\> \[ \<trigger condition\> \]\]_
+_Usage: watchwi \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 ## wri (wri)
 
