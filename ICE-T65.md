@@ -1,8 +1,8 @@
 ICE T65 is the version of the ICE that supports the 6502 and 65C02 processors.
 
-### Power supply jumpers
+### GODIL Jumper Configuration
 
-For the 6502, the power supply jumpers should be configured as follows:
+For the 6502, the GODIL jumpers should be configured as follows:
 
 <a href="url"><img src="/hoglet67/AtomBusMon/wiki/images/godil/jumpers_6502.png" width="640" ></a>
 
@@ -14,8 +14,10 @@ The yellow jumper enables fake_tube mode for the BBC Micro without a second proc
 
 The pins in the top left corner connect to the serial-USB cable.
 * A1 is GND
-* C1 is TxD (GODIL -> PC)
-* A2 is RxD (PC -> GODIL)
+* C1 is Serial Tx (GODIL -> PC)
+* A2 is Serial Rx (PC -> GODIL)
+
+These signals are 5V TTL Levels.
 
 ### ICE-T65 Xilinx Design
 
