@@ -3,7 +3,8 @@ ICE T65 is the version of the ICE that supports the 6502 and 65C02 processors.
 ### Power supply jumpers
 
 For the 6502, the power supply jumpers should be configured as follows:
-[[images/godil/jumpers_6502.png]]
+
+<a href="url"><img src="/hoglet67/AtomBusMon/wiki/images/godil/jumpers_6502.png" width="640" ></a>
 
 The two black jumpers connect the GODIL's GND input to DIL pins 1 and 21.
 
