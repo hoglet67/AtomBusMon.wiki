@@ -14,6 +14,7 @@ The pins in the top left corner connect to the serial-USB cable.
 * A1 is GND
 * C1 is Serial Tx (GODIL -> PC)
 * A2 is Serial Rx (PC -> GODIL)
+
 These signals are 5V TTL Levels.
 
 ### ICE-T80 Xilinx Design
