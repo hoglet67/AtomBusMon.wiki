@@ -1,19 +1,19 @@
 ICE T80 is the version of the ICE that supports the Z80 processors.
 
-### Power supply jumpers
+### GODIL Jumper Configuration
 
-This photo clearly shows the locations of the power supply jumpers for the Z80:
+For the Z80, the GODIL jumpers should be configured as follows:
 
-**TODO: Add image**
+<a href="url"><img src="/hoglet67/AtomBusMon/wiki/images/godil/jumpers_z80.png" width="640" ></a>
 
 The black jumper connects the GODIL's GND input to DIL pin 29.
 
 The red jumper connects the GODIL's VCC input to DIL pin 11.
 
-The jumpers in the top left corner connect to the serial-USB cable:
-* White is GND
-* Green is TxD (GODIL -> PC)
-* Blue is RxD (PC -> GODIL)
+The pins in the top left corner connect to the serial-USB cable.
+* A1 is GND
+* C1 is TxD (GODIL -> PC)
+* A2 is RxD (PC -> GODIL)
 
 ### ICE-T80 Xilinx Design
 
