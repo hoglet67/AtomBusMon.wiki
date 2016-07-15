@@ -16,9 +16,14 @@ Be warned, this is a massive (~8GB) download!
 
 The Xilinx site can be very confusing - don't download the newer Vivado Design Suite, as it does not support the Spartan 3E family used on the GODILs.
 
-### Download the approriate .mcs file from the releases section:
+### Download the appropriate .mcs file from the releases section:
 
-**TODO - need to add releases directory with .mcs files of latest designs**
+https://github.com/hoglet67/AtomBusMon/tree/master/releases
+
+The structure of the releases directory is:
+/releases/$VERSION/$DATE
+
+The design Blank.mcs is described below.
 
 ### Prepare the GODIL for Programming
 
