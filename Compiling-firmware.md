@@ -1,4 +1,23 @@
-### Compiling the Xilinx bitstream
+### Building everything
+
+If you have all the tools in place, the following should works:
+```
+git clone https://github.com/hoglet67/AtomBusMon.git
+cd AtomBusMon/
+./ise_clean.tcl
+./ise_build.tcl
+./gen_mcs.sh
+```
+This should result in a set of .mcs files in the following directory:
+```
+releases/$VERSION/$DATE
+```
+$VERSION is currently 0.72
+
+
+
+
+### Compiling a Xilinx bitstream
 
 Each target is a separate Xilinx project:
 * ICE-T65 - AtomCpuMon.xise
