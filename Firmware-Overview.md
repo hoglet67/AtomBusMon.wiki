@@ -1,3 +1,5 @@
+### Overview 
+
 The firmware for each of ICE targets is build from the same source file: https://github.com/hoglet67/AtomBusMon/blob/master/firmware/AtomBusMon.c
 
 There is some use of conditional compilation described in [[Compiling-firmware#target-specific-customizations]]
@@ -66,10 +68,10 @@ The operation of the bus monitor hardware is controlled through a command interf
 | ---- | ------- | ----- | ----------- |
 | 0x00 | CMD_SINGLE     | 0 | Disable single stepping |
 | 0x01 | CMD_SINGLE     | 1 | Enable single stepping |
-| 0x02 | CMD_BRKPT      | 0 | Disable breakpoints and watchpoints |
-| 0x03 | CMD_BRKPT      | 1 | Enable breakpoints and watchpoints |
-| 0x04 | CMD_LOAD_BRKPT | 0 | Shift a zero into the breakpoint/watchpoint register |
-| 0x05 | CMD_LOAD_BRKPT | 1 | Shift a one into the breakpoint/watchpoint register |
+| 0x02 | CMD_BRKPT      | 0 | Disable breakpoints (and watchpoints) |
+| 0x03 | CMD_BRKPT      | 1 | Enable breakpoints (and watchpoints) |
+| 0x04 | CMD_LOAD_BRKPT | 0 | Shift a zero into the breakpoint register |
+| 0x05 | CMD_LOAD_BRKPT | 1 | Shift a one into the breakpoint register |
 | 0x06 | CMD_RESET      | 0 | Release reset on the target processor | 
 | 0x07 | CMD_RESET      | 1 | Assert reset on the target processor | 
 | 0x08 | CMD_STEP       |   | Single Step target processor on instruction |
@@ -89,18 +91,31 @@ The operation of the bus monitor hardware is controlled through a command interf
 | 0x17 | CMD_WR_IO_INC  |   | Write IO and increment address register |
 | 0x18-0x1F |           |   | unused |
 
-### Breakpoint/Watchpoint register
+### Breakpoint register
 
-Much of the power of the emulator comes from the ability to set breakpoints or watchpoints. These only active when the emulator is in running mode, not when single stepping. They are controlled via a set of registers collectively called the breakpoint / watchpoint register.
+Much of the power of the emulator comes from the ability to set breakpoints or watchpoints. These only active when the emulator is in running mode, not when single stepping. They are controlled via a set of registers collectively called the breakpoint register.
 
-The firmware maintains the state of the breakpoints and watchpoint in memory, and then loads to into he
+The firmware maintains the state of the breakpoints locally in memory, and then loads these serially into the hardware's breakpoint register just prior to entering the running state (as part of the continue command).
 
+The break point register has the following structure:
 
+<a href="url"><img src="/hoglet67/AtomBusMon/wiki/images/design/breakpoint_register.png" width="640" ></a>
 
-### Address/Data register
+The number of entries in the breakpoint register 8 for the 6502 and 6809, and 4 for the Z80, as the Z80 processor core is larger, so there is less space in the FPGA.  Each entry in the breakpoint register is 46 bits wide. So for the 6502, the size of the register is 46 x 8 = 368 bits.
 
+To load the breakpoint register, data is shifted in one bit at a time by making multiple calls to the CMD_BRKPT_LOAD command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted write one bit, and the data bit is places in the most significant bit. This means the order of the bits to be sent is bit 0 first and bit 367 last.
 
-### Data Multiplexor
+### Address/Dout register
+
+The Address/Dout register is used by commands that read or write host memory when the emulator is in command mode
+
+This is a 24 bit register, where:
+- bits 23..8 are the address (for reads and writes)
+- bits 7..0 are the data (for writes only, for reads the data is accessed via the multiplexer, see below)
+
+To load the Address/Dout register, data is shifted in one bit at a time by making multiple calls to the CMD_LOAD_MEM command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted write one bit, and the data bit is places in the most significant bit. This means the order of the bits to be sent is bit 0 first and bit 23 last.
+
+### Data Multiplexer
 
 State from the bus monitor hardware can be read by via an 8-bit wide 48-to-1 multiplexor. The select input is set by writing a value (0 to 47) to Port D, and the 8-bit value can then be read back from Port E.
 
