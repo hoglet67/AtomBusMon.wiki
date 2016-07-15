@@ -24,7 +24,7 @@ These signals are 5V TTL Levels.
 The top level Xilinx project for this design is here:
 https://github.com/hoglet67/AtomBusMon/blob/master/AtomCpuMon.xise
 
-The top level VHDL module for this ICE is here:
+The top level VHDL module for this design is here:
 https://github.com/hoglet67/AtomBusMon/blob/master/src/AtomCpuMon.vhd
 
 Currently choice of 6502 (T65) or 65C02 (AlanD) core is a compile time option:
