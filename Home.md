@@ -40,10 +40,10 @@ The GODIL includes a Xilinx XC3S250E FPGA, SPI FLASH ROM, power supply regulator
 
 What makes the GODIL attractive for a multi-platform emulator is the GND and VCC power supply pins can be configured with links to be any combination of the 40 pins on the DIL. This allows it to exactly match the original pinout of any of the supported target processors. It is the only off-the-shelf solution that has this characteristic.
  
-There are three versions of the In-Circuit Emulator, for the three processor families supported:
+This project contains three versions of the in-circuit emulator, for the three processor families supported:
 - ICE-T65 targets the 6502 and 65C02
 - ICE-T80 targets the Z80
-- ICE-T09 targets the 6809 and 6809E
+- ICE-6809 targets the 6809 and 6809E
 
 Here's a picture of the ICE-T65 installed in a BBC Micro:
 [[images/6502/dave_beeb_1.jpg]]
