@@ -1,6 +1,8 @@
 ### Building everything
 
-If you have all the tools in place, the following should works:
+First, install the [[Toolchain]]
+
+Once you have all the tools in place, the following should work:
 ```
 git clone https://github.com/hoglet67/AtomBusMon.git
 cd AtomBusMon/
@@ -8,16 +10,13 @@ cd AtomBusMon/
 ./ise_build.tcl
 ./gen_mcs.sh
 ```
-This should result in a set of .mcs files in the following directory:
+This generates a set of .mcs files (one per emulator target) in the following directory:
 ```
 releases/$VERSION/$DATE
 ```
 $VERSION is currently 0.72
 
-
-
-
-### Compiling a Xilinx bitstream
+### Manually Compiling a Xilinx bitstream
 
 Each target is a separate Xilinx project:
 * ICE-T65 - AtomCpuMon.xise
@@ -30,15 +29,11 @@ In addition, there are two further 6502 projects that are experimental:
 
 To compile a single target, you can use load the project into Xilinx ISE 14.7, and drive this interactively.
 
-There are two Linux scripts available which will clean and compile all targets:
-* ise_clean.tcl
-* ise_build.tcl
-
 The result of compiling the target's Xilinx project should be a identically names .bit file in working/
 
 It will not work if you program one of these .bit files, because the latest AVR C code needs to be compiled and patched in.
 
-### Compiling the AVR C code
+### Manually Compiling the AVR C code
 
 To compile ICE-T65:
 ```
