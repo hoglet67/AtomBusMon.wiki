@@ -1,4 +1,4 @@
-### Table of Contents
+## Table of Contents
 
 * [Overview](#overview)
 * [User Commands](#user-commands)
@@ -9,7 +9,7 @@
 * [Data Multiplexer](#data-multiplexer)
 * [Target Specific Code](#target-specific-code)
 
-### Overview 
+## Overview 
 
 The firmware for each of ICE targets is build from the same source file: https://github.com/hoglet67/AtomBusMon/blob/master/firmware/AtomBusMon.c
 
@@ -52,7 +52,7 @@ The command implementations are all prefixed by doCmd:
 - doCmdWriteIO
 - doCmdWriteMem
 
-# AVR Ports
+## AVR Ports
 
 The command implementations use the following AVR Ports to interact with the Bus Monitor hardware:
 
@@ -75,7 +75,7 @@ The command implementations use the following AVR Ports to interact with the Bus
 
 The functionality for the HD44780 LCD is currently disabled in the VHDL projects, and #ifdefed out in the C source.
 
-### Hardware Commands
+## Hardware Commands
 
 The operation of the bus monitor hardware is controlled through a command interface via PortB.
 
@@ -106,7 +106,7 @@ The operation of the bus monitor hardware is controlled through a command interf
 | 0x17 | CMD_WR_IO_INC  |   | Write IO and increment address register |
 | 0x18-0x1F |           |   | unused |
 
-### Breakpoint Register
+## Breakpoint Register
 
 Much of the power of the emulator comes from the ability to set breakpoints or watchpoints. These only active when the emulator is in running mode, not when single stepping. They are controlled via a set of registers collectively called the breakpoint register.
 
@@ -120,7 +120,7 @@ The number of entries in the breakpoint register 8 for the 6502 and 6809, and 4 
 
 To load the breakpoint register, data is shifted in one bit at a time by making multiple calls to the CMD_BRKPT_LOAD command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted write one bit, and the data bit is places in the most significant bit. This means the order of the bits to be sent is bit 0 first and bit 367 last.
 
-### Address/Dout Register
+## Address/Dout Register
 
 The Address/Dout register is used by commands that read or write host memory when the emulator is in command mode
 
@@ -130,7 +130,7 @@ This is a 24 bit register, where:
 
 To load the Address/Dout register, data is shifted in one bit at a time by making multiple calls to the CMD_LOAD_MEM command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted write one bit, and the data bit is places in the most significant bit. This means the order of the bits to be sent is bit 0 first and bit 23 last.
 
-### Data Multiplexer
+## Data Multiplexer
 
 State from the bus monitor hardware can be read by via an 8-bit wide 64-to-1 multiplexer. The select input is set by writing a value (0 to 63) to Port D, and the 8-bit value can then be read back from Port E.
 
@@ -154,13 +154,13 @@ State from the bus monitor hardware can be read by via an 8-bit wide 64-to-1 mul
 | 15-31 | unused |
 | 32..63 | processor registers (see below) |
 
-### Target Specific Code
+## Target Specific Code
 
 Code that is specific to a target processor is factored out into separate files. This is really just two things:
 * An opcode disassembler
 * A register formatter
 
-**Opcode Disassembler**
+### Opcode Disassembler
 
 This reads the opcode from host memory and formats it for printing.
 
@@ -179,7 +179,7 @@ For the Z80, the implementation is:
 For the 6809, the implementation is:
  * https://github.com/hoglet67/AtomBusMon/blob/master/firmware/dis6809.c
 
-**Register formatter**
+### Register formatter
 
 This reads the register data via the wide multiplexer described above.
 
