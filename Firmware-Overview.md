@@ -5,7 +5,7 @@
 * [AVR Ports](#avr-ports)
 * [Hardware Commands](#hardware-commands)
 * [Breakpoint Register](#breakpoint-register)
-* [Address/Dout Register](#address-dout-register)
+* [Address/Dout Register](#addressdout-register)
 * [Data Multiplexer](#data-multiplexer)
 * [Target Specific Code](#target-specific-code)
 
