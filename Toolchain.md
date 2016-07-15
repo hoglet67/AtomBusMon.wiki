@@ -1,5 +1,7 @@
 The build environment I'm using for the project is Ubuntu 14.04
 
+If you try to do this on Windows, then good luck!
+
 There are two main tools that need to be installed:
 * Xilinx ISE 14.7
 * AVR-GCC cross-compiler
