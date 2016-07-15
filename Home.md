@@ -25,7 +25,7 @@ The grey cable is connected to the Xilinx programmer, which would not normally b
 It does indeed work!
 [[images/6502/dave_beeb_8.jpg]]
 
-You interact with the ICE via a terminal program on a PC.
+You interact with the emulator via a terminal program on a PC.
 
 Here's a sample session:
 ```
@@ -184,13 +184,13 @@ Interrupted
 >> 
 ```
 
-Within the ICE, there are the following components:
+Within the emulator, there are the following components:
 - reclocking logic
 - target processor core: 6502, Z80 or 6809
 - custom bus monitor logic
 - 512 word deep event FIFO
 - support processor core: an arduino-compatible AVR8 soft core
-- ICE Firmware, written in C, and compiled into FPGA Block RAM
+- AVR8 Firmware, written in C, and compiled into FPGA Block RAM
 
 <a href="url"><img src="/hoglet67/AtomBusMon/wiki/images/design/block_diagram.png" width="1024" ></a>
 
