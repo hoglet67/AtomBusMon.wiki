@@ -32,6 +32,7 @@ If this interests you, then please read on....
 ### What is a GODIL?
 
 This project uses an off-the-shelf hardware platform, a GODIL, which can be purchased here for just over $50:
+
 https://shop.trenz-electronic.de/en/TE0261-00-GODIL40_XC3S250E-DIL-FPGA-module-40-pin-DIL
 
 [[images/godil/godil_1.jpg]]
