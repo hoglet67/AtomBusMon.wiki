@@ -2,12 +2,12 @@
 
 * [Overview](#overview)
 * [User Commands](#user-commands)
-* [AVR Ports](#)
-* [Hardware Commands](#)
-* [Breakpoint Register](#)
-* [Address/Dout Register](#)
-* [Data Multiplexer](#)
-* [Target Specific Code](#)
+* [AVR Ports](#avr-ports)
+* [Hardware Commands](#hardware-commands)
+* [Breakpoint Register](#breakpoint-register)
+* [Address/Dout Register](#address-dout-register)
+* [Data Multiplexer](#data-multiplexer)
+* [Target Specific Code](#target-specific-code)
 
 ### Overview 
 
@@ -132,7 +132,7 @@ To load the Address/Dout register, data is shifted in one bit at a time by makin
 
 ### Data Multiplexer
 
-State from the bus monitor hardware can be read by via an 8-bit wide 48-to-1 multiplexer. The select input is set by writing a value (0 to 47) to Port D, and the 8-bit value can then be read back from Port E.
+State from the bus monitor hardware can be read by via an 8-bit wide 64-to-1 multiplexer. The select input is set by writing a value (0 to 63) to Port D, and the 8-bit value can then be read back from Port E.
 
 | Select | Value |
 | ------ | ----- |
@@ -151,8 +151,8 @@ State from the bus monitor hardware can be read by via an 8-bit wide 48-to-1 mul
 | 12 |  Event cycle count (7:0) |
 | 13 |  Event cycle count (15:8) |
 | 14 |  Event cycle count (23:16) |
-| 15 | unused |
-| 16..47 | processor registers (see below) |
+| 15-31 | unused |
+| 32..63 | processor registers (see below) |
 
 ### Target Specific Code
 
