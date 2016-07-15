@@ -1,6 +1,6 @@
 ### Building everything
 
-First, install the [[Toolchain]]
+First, install the dependencies described in [[Toolchain]]
 
 Once you have all the tools in place, the following should work:
 ```
