@@ -16,6 +16,8 @@ releases/$VERSION/$DATE
 ```
 $VERSION is currently 0.72
 
+See [[Programming the GODIL]] for instructions on using iMPACT to program the GODIL.
+
 ### Manually Compiling a Xilinx bitstream
 
 Each target is a separate Xilinx project:
