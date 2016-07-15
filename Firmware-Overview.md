@@ -11,18 +11,18 @@
 
 ## Overview 
 
-The firmware for each of ICE targets is build from the same source file: https://github.com/hoglet67/AtomBusMon/blob/master/firmware/AtomBusMon.c
+The firmware for each of targets (6502/Z80/6809) is built from the same source file: https://github.com/hoglet67/AtomBusMon/blob/master/firmware/AtomBusMon.c
 
 There is some use of conditional compilation described in [[Compiling-firmware#target-specific-customizations]]
 
-The firmware really just does the following:
+The main() method in the firmware implements a infinite command processing loop:
 - Reads a command line from serial input
-- Parses the command line into a command and parameters
-- Calls the command implementation
+- Parses the command line into a user command and parameters
+- Calls the user command implementation
 
 ### User Commands
 
-The command implementations are all prefixed by doCmd:
+The user command implementations are all prefixed by doCmd:
 - doCmdBreakI
 - doCmdBreakRdIO
 - doCmdBreakRdMem
@@ -39,6 +39,7 @@ The command implementations are all prefixed by doCmd:
 - doCmdMem
 - doCmdReadIO
 - doCmdReadMem
+- doCmdRegs
 - doCmdReset
 - doCmdStep
 - doCmdTest
@@ -54,7 +55,7 @@ The command implementations are all prefixed by doCmd:
 
 ## AVR Ports
 
-The command implementations use the following AVR Ports to interact with the Bus Monitor hardware:
+The firmware uses the following AVR Ports to interact with the Bus Monitor hardware:
 
 | Port | Bit Range | Direction | Function |
 | ---- | --------- | --------- | -------- |
@@ -73,11 +74,11 @@ The command implementations use the following AVR Ports to interact with the Bus
 | E | 7..0 | Input | Multiplexor data |
 | F | 7..0 | | unused |
 
-The functionality for the HD44780 LCD is currently disabled in the VHDL projects, and #ifdefed out in the C source.
+Note: The functionality for the HD44780 LCD is currently disabled in the VHDL projects, and #ifdefed out in the C source.
 
 ## Hardware Commands
 
-The operation of the bus monitor hardware is controlled through a command interface via PortB.
+The operation of the bus monitor hardware is controlled through a command interface AVR PortB.
 
 |      | Command | Param | Description |
 | ---- | ------- | ----- | ----------- |
@@ -108,7 +109,7 @@ The operation of the bus monitor hardware is controlled through a command interf
 
 ## Breakpoint Register
 
-Much of the power of the emulator comes from the ability to set breakpoints or watchpoints. These only active when the emulator is in running mode, not when single stepping. They are controlled via a set of registers collectively called the breakpoint register.
+Much of the power of the emulator comes from the ability to set breakpoints and watchpoints. These only active when the emulator is in running mode, not when single stepping. They are controlled via a set of registers collectively called the breakpoint register.
 
 The firmware maintains the state of the breakpoints locally in memory, and then loads these serially into the hardware's breakpoint register just prior to entering the running state (as part of the continue command).
 
@@ -118,7 +119,7 @@ The break point register has the following structure:
 
 The number of entries in the breakpoint register 8 for the 6502 and 6809, and 4 for the Z80, as the Z80 processor core is larger, so there is less space in the FPGA.  Each entry in the breakpoint register is 46 bits wide. So for the 6502, the size of the register is 46 x 8 = 368 bits.
 
-To load the breakpoint register, data is shifted in one bit at a time by making multiple calls to the CMD_BRKPT_LOAD command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted write one bit, and the data bit is places in the most significant bit. This means the order of the bits to be sent is bit 0 first and bit 367 last.
+To load the breakpoint register, data is shifted in one bit at a time by making multiple calls to the CMD_BRKPT_LOAD command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted right one bit and the new data bit is placed in the most significant bit. This means the order of the bits beings sent is bit 0 first and bit 367 last.
 
 ## Address/Dout Register
 
@@ -128,7 +129,7 @@ This is a 24 bit register, where:
 - bits 23..8 are the address (for reads and writes)
 - bits 7..0 are the data (for writes only, for reads the data is accessed via the multiplexer, see below)
 
-To load the Address/Dout register, data is shifted in one bit at a time by making multiple calls to the CMD_LOAD_MEM command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted write one bit, and the data bit is places in the most significant bit. This means the order of the bits to be sent is bit 0 first and bit 23 last.
+To load the Address/Dout register, data is shifted in one bit at a time by making multiple calls to the CMD_LOAD_MEM command (with the data bit value to be loaded in command bit zero). Each time the command is used, the register is shifted right one bit and the new data bit is placed in the most significant bit. This means the order of the bits beings sent is bit 0 first and bit 23 last.
 
 ## Data Multiplexer
 
@@ -153,6 +154,12 @@ State from the bus monitor hardware can be read by via an 8-bit wide 64-to-1 mul
 | 14 |  Event cycle count (23:16) |
 | 15-31 | unused |
 | 32..63 | processor registers (see below) |
+
+When the emulator is stopped (or single stepping), the current values of the address, data and cycle count are in slots 0 through to 6.
+
+When the emulator is running and a breakpoint or watchpoint is triggered, the address, data, cycle count and status are written to the Event FIFO.
+
+The AVR periodically checks for events by looking at the state of the Event FIFO empty flag (AVR Port D bit 7). If the FIFO is not empty, the head event can be accessed a byte at a time via slots 7 through to 14 in the multiplexor (AVR Ports D and E). Once the event has been logged, the CMD_WATCH_READ causes the event to be discarded.
 
 ## Target Specific Code
 
