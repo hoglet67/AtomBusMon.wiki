@@ -15,13 +15,13 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 ### Other 6502 ICEs
 
-[Apple2ICE](http://www.classiccmp.org/cini/pdf/byte/Apple2ICE.pdf)
+[Apple2ICE](http://www.classiccmp.org/cini/pdf/byte/Apple2ICE.pdf) - converts an Apple II into the host for an ICE
 
 [David Kelly's 6502 ICE](http://davidkel06.wix.com/davesprocessordesigns) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=8&t=1975)
 
-[DICE-6502](http://www.8bs.com/see/dice6502.jpg)
+[DICE-6502](http://www.8bs.com/see/dice6502.jpg) - just a picture
 
-[I-Pal RICE65](https://www.digchip.com/data/018/018-00007-0-RICE65.pdf)
+[I-Pal RICE65](https://www.digchip.com/data/018/018-00007-0-RICE65.pdf) - datasheet
 
 [Infotron Systems IF65](http://atarihq.com/danb/IF65.shtml]) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=1&t=4219)
 
