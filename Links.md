@@ -19,6 +19,8 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 [David Kelly's 6502 ICE](http://davidkel06.wix.com/davesprocessordesigns) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=8&t=1975)
 
+[Design of In-Circuit Emulator for the 65C02 MCU](https://www.google.co.uk/search?q=%22Design+of+In-Circuit+Emulator+for+the+65C02+MCU%22) - dissertation
+
 [DICE-6502](http://www.8bs.com/see/dice6502.jpg) - just a picture
 
 [I-Pal RICE65](https://www.digchip.com/data/018/018-00007-0-RICE65.pdf) - datasheet
@@ -32,3 +34,4 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 [Vector Labs ICE](http://www.vector-labs.com/index_emulator.html)
 
 [Zicon 801](http://stardot.org.uk/forums/viewtopic.php?t=9732)
+
