@@ -13,7 +13,9 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 6502.org thread: [6502 bus tracing gadget](http://forum.6502.org/viewtopic.php?f=4&t=3323)
 
-### Other 6502 ICEs
+### Other 6502 ICEs and related
+
+[Acorn I.C.E](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Misc/Acorn_ComputerSystemsCatalog.pdf#page=28)
 
 [Apple2ICE](http://www.classiccmp.org/cini/pdf/byte/Apple2ICE.pdf) - converts an Apple II into the host for an ICE
 
@@ -22,6 +24,8 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 [Design of In-Circuit Emulator for the 65C02 MCU](https://www.google.co.uk/search?q=%22Design+of+In-Circuit+Emulator+for+the+65C02+MCU%22) - dissertation
 
 [DICE-6502](http://www.8bs.com/see/dice6502.jpg) - just a picture
+
+[HP Logic Analyzer 6502 Inverse Assembler] - from Phil Pemberton, I have a working copy of this
 
 [I-Pal RICE65](https://www.digchip.com/data/018/018-00007-0-RICE65.pdf) - datasheet
 
