@@ -15,12 +15,20 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 ### Other 6502 ICEs
 
-[Zicon 801](http://stardot.org.uk/forums/viewtopic.php?t=9732)
+[Apple2ICE](http://www.classiccmp.org/cini/pdf/byte/Apple2ICE.pdf)
 
 [David Kelly's 6502 ICE](http://davidkel06.wix.com/davesprocessordesigns) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=8&t=1975)
 
-[MicrTek Easypack 6502F](http://www.micetek.com/englishweb/product/new/EasyPack/Easypack6502F.htm)
+[DICE-6502](http://www.8bs.com/see/dice6502.jpg)
+
+[I-Pal RICE65](https://www.digchip.com/data/018/018-00007-0-RICE65.pdf)
 
 [Infotron Systems IF65](http://atarihq.com/danb/IF65.shtml]) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=1&t=4219)
 
+[Micetek Easypack 6502F](http://www.micetek.com/englishweb/product/new/EasyPack/Easypack6502F.htm)
+
 [NoICE Debugger](http://www.noicedebugger.com) (a remote debugger rather than an ICE)
+
+[Vector Labs ICE](http://www.vector-labs.com/index_emulator.html)
+
+[Zicon 801](http://stardot.org.uk/forums/viewtopic.php?t=9732)
