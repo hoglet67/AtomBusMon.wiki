@@ -17,10 +17,10 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 [Zicon 801](http://stardot.org.uk/forums/viewtopic.php?t=9732)
 
-[David Kelly's 6502 ICE](http://davidkel06.wix.com/davesprocessordesigns) [6502.org thread](http://forum.6502.org/viewtopic.php?f=8&t=1975)
+[David Kelly's 6502 ICE](http://davidkel06.wix.com/davesprocessordesigns) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=8&t=1975)
 
 [MicrTek Easypack 6502F](http://www.micetek.com/englishweb/product/new/EasyPack/Easypack6502F.htm)
 
-[Infotron Systems IF65](http://atarihq.com/danb/IF65.shtml]) [6502.org thread](http://forum.6502.org/viewtopic.php?f=1&t=4219)
+[Infotron Systems IF65](http://atarihq.com/danb/IF65.shtml]) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=1&t=4219)
 
 [NoICE Debugger](http://www.noicedebugger.com) (a remote debugger rather than an ICE)
