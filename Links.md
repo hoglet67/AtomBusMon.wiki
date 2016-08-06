@@ -15,7 +15,7 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 ### Other 6502 ICEs and related
 
-[A Teensy Logic Analyzer for the 6502](http://hackaday.com/2015/12/04/a-teensy-logic-analyzer-for-a-6502/)
+[A Teensy Logic Analyzer for a 6502](http://hackaday.com/2015/12/04/a-teensy-logic-analyzer-for-a-6502/)
 
 [Acorn I.C.E](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Misc/Acorn_ComputerSystemsCatalog.pdf#page=28)
 
