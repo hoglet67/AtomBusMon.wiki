@@ -59,7 +59,4 @@ http://www.stardot.org.uk/forums/viewtopic.php?f=44&t=9655&start=240#p145560
 
 At this point I gave up!
 
-Dave
-
-
 
