@@ -13,7 +13,7 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 6502.org thread: [6502 bus tracing gadget](http://forum.6502.org/viewtopic.php?f=4&t=3323)
 
-classic-computing.de: [in-circuit emulator für 6502, 65C02, Z80, 6809](http://classic-computing.de/forum3/index.php?page=Thread&threadID=9875)
+classic-computing.de thread: [in-circuit emulator für 6502, 65C02, Z80, 6809](http://classic-computing.de/forum3/index.php?page=Thread&threadID=9875)
 
 ### Other 6502 ICEs and related
 
