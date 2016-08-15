@@ -15,6 +15,11 @@ applefritter thread: [inexpensive FPGA-based 6502 CPU replacement and Disk II em
 
 classic-computing.de thread: [in-circuit emulator für 6502, 65C02, Z80, 6809](http://classic-computing.de/forum3/index.php?page=Thread&threadID=9875)
 
+### Podcasts
+
+Atom Bus Mon gets a couple of minutes discussion (starting at 64:49) in the Retro Computing Roundtable Podcast:
+http://rcrpodcast.com/episodes/2016/8/7/rcr-episode-133.html
+
 ### Other 6502 ICEs and related
 
 [A Teensy Logic Analyzer for a 6502](http://hackaday.com/2015/12/04/a-teensy-logic-analyzer-for-a-6502/)
