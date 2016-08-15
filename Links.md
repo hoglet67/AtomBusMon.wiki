@@ -17,7 +17,7 @@ classic-computing.de thread: [in-circuit emulator für 6502, 65C02, Z80, 6809](h
 
 ### Podcasts
 
-Atom Bus Mon gets a couple of minutes discussion (starting at 64:49) in the Retro Computing Roundtable Podcast Episode 133: http://rcrpodcast.com/episodes/2016/8/7/rcr-episode-133.html
+Atom Bus Mon gets a couple of minutes discussion (starting at 64:49) in the Retro Computing Roundtable Podcast [Episode 133](http://rcrpodcast.com/episodes/2016/8/7/rcr-episode-133.html)
 
 ### Other 6502 ICEs and related
 
