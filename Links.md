@@ -19,6 +19,8 @@ classic-computing.de thread: [in-circuit emulator für 6502, 65C02, Z80, 6809](h
 
 Atom Bus Mon gets a couple of minutes discussion in the Retro Computing Roundtable Podcast [Episode 133](http://rcrpodcast.com/episodes/2016/8/7/rcr-episode-133.html) (starting at 64:49)
 
+Also gets mentioned in the CoCoCrew podcast [Episode 15](http://www.cococrew.org/cococrew-podcast-15.html) around 86 minutes in.
+
 ### Other 6502 ICEs and related
 
 [A Teensy Logic Analyzer for a 6502](http://hackaday.com/2015/12/04/a-teensy-logic-analyzer-for-a-6502/)
