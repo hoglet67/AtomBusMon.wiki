@@ -23,7 +23,7 @@ https://github.com/hoglet67/AtomBusMon/tree/master/releases
 The structure of the releases directory is:
 /releases/$PART/$VERSION/$DATE
 
-Note: $PART is 250 for the small xc3s250e based GODIL, and 500 for the large xc3s250e based GODIL
+Note: $PART is 250 for the small xc3s250e based GODIL, and 500 for the large xc3s500e based GODIL
  
 The design Blank.mcs is described below.
 
