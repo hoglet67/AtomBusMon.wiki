@@ -64,8 +64,8 @@ In the iMPACT GUI:
 * Browse the releases folder and select the .mcs file you want to program
 * You should then get a "Select Attached SPI/BPI Dialog"
 * Select SPI PROM
-** M25P16 for the small xc3s250e based GODIL
-** M25P32 for the large xc3s500e based GODIL
+  * M25P16 for the small xc3s250e based GODIL
+  * M25P32 for the large xc3s500e based GODIL
 * Single click on the SPI/BPI box - it should turn green, and on the left you should now see the following options:
   * Program
   * Verify
