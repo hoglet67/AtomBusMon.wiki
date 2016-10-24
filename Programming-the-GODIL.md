@@ -21,8 +21,10 @@ The Xilinx site can be very confusing - don't download the newer Vivado Design S
 https://github.com/hoglet67/AtomBusMon/tree/master/releases
 
 The structure of the releases directory is:
-/releases/$VERSION/$DATE
+/releases/$PART/$VERSION/$DATE
 
+Note: $PART is 250 for the small xc3s250e based GODIL, and 500 for the large xc3s250e based GODIL
+ 
 The design Blank.mcs is described below.
 
 ### Prepare the GODIL for Programming
@@ -61,7 +63,9 @@ In the iMPACT GUI:
 * Double click on the little box above the Green Xilinx Chip that is labelled SPI/BPI
 * Browse the releases folder and select the .mcs file you want to program
 * You should then get a "Select Attached SPI/BPI Dialog"
-* Select SPI PROM - M25P16
+* Select SPI PROM
+** M25P16 for the small xc3s250e based GODIL
+** M25P32 for the large xc3s500e based GODIL
 * Single click on the SPI/BPI box - it should turn green, and on the left you should now see the following options:
   * Program
   * Verify
