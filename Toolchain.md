@@ -34,6 +34,5 @@ sudo apt-get install gcc-avr avr-libc srecord gawk
 ```
 To test the AVR GCC compiler:
 ```
-cd firmware
-make -Bf Makefile.6502cpu avr_progmem.mem
+avr-gcc -v
 ```
