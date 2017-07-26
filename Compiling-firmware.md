@@ -1,79 +1,66 @@
-### Building everything
+## Introduction
 
-First, install the dependencies described in [[Toolchain]]
+There are five emulators implemented:
+* ice6502 - ICE for the 65C02.
+* ice6809 - ICE for the 6809E.
+* icez80 - ICE for the Z80.
+* ice6502fast - a version of ICE-T65 that uses PLL clock synchronization; this will only work if the target system has a continuous clock. It will not work in the BBC Micro where the CPU clock varies between 1 and 2 MHz. This design will reliably run a 4MHz in the Acorn Atom.
+* ice6502mon - a simpler bus monitor that works against a soldered-in 6502.
 
-Once you have all the tools in place, the following should work:
+These are supported on three hardware platforms:
+* GODIL 250
+* GODIL 500
+* LX9 Core Board with Jason Flynn's level shifters shim
+
+### Prerequisites
+
+Install the dependencies described in [[Toolchain]]
+
+Clone the project:
 ```
 git clone https://github.com/hoglet67/AtomBusMon.git
-cd AtomBusMon/
-./ise_clean.tcl
-./ise_build.tcl
-./gen_mcs.sh
 ```
-This generates a set of .mcs files (one per emulator target) in the following directory:
+
+### Building a single emulator
 ```
-releases/$VERSION/$DATE
+cd AtomBusMon/target/godil_250/ice6502
+make clobber build
 ```
-$VERSION is currently 0.72
+This generates a .bit and.mcs file in the current directory:
 
 See [[Programming the GODIL]] for instructions on using iMPACT to program the GODIL.
 
-### Manually Compiling a Xilinx bitstream
+The following targets exist:
+* clobber: delete any pre-existing hardware and software build artefacts
+* clean: delete any pre-existing software build artefacts
+* build: produce the final .bit and .mcs file
 
-Each target is a separate Xilinx project:
-* ICE-T65 - AtomCpuMon.xise
-* ICE-T80 - Z80CpuMon.xise
-* ICE-6809 - MC6809ECpuMon.xise
+Clobber should be used when it is necessary to force the FPGA design to be recompiled. This takes a few minutes.
 
-In addition, there are two further 6502 projects that are experimental:
-* AtomBusMon.xise - a simpler bus monitor that works against a soldered-in 6502
-* AtomFast6502.xise - a version of ICE-T65 that uses PLL clock synchronization; this will only work if the target system has a continuous clock. It will not work in the BBC Micro where the CPU clock varies between 1 and 2 MHz. This design will reliably run a 4MHz in the Acorn Atom.
+### Building all emulator for a given board
 
-To compile a single target, you can use load the project into Xilinx ISE 14.7, and drive this interactively.
-
-The result of compiling the target's Xilinx project should be a identically names .bit file in working/
-
-It will not work if you program one of these .bit files, because the latest AVR C code needs to be compiled and patched in.
-
-### Manually Compiling the AVR C code
-
-To compile ICE-T65:
 ```
-cd firmware
-make -f Makefile.6502cpu
-```
-The result is a .bit file in firmware/ called avr6502cpu.bit.
-
-To compile ICE-T80:
-```
-cd firmware
-make -f Makefile.z80cpu
-```
-The result is a .bit file in firmware/ called avrz80cpu.bit.
-
-To compile ICE-6809:
-```
-cd firmware
-make -f Makefile.6809cpu
-```
-The result is a .bit file in firmware/ called avr6809cpu.bit
-
-To convert the .bit file into a .mcs file that can be programmed with Xilinx iMPACT:
-```
-. /opt/Xilinx/14.7/ISE_DS/settings*.sh
-promgen -u 0 avr6502cpu.bit -o avr6502cpu.mcs -p mcs -w -spi -s 8192
+cd AtomBusMon/target/godil_250
+make clobber build
 ```
 
-### Target specific customizations
+### Building all targets for all boards
 
-The firmware for each of ICE targets is build from the same source file:
+```
+cd AtomBusMon/target
+make clobber build
+```
+
+### Emulator specific customizations
+
+The firmware for each of emulators is built from the same source file:
 https://github.com/hoglet67/AtomBusMon/blob/master/firmware/AtomBusMon.c
 
 There is some use of conditional compilation to build a specific target:
 
 **#ifdef CPUEMBEDDED**
 
-By undefining CPUEMBEDDED it is possible to build a passive bus monitor that would work with a processor that was not socketed. This has only been done so far for the 6502. The Xilinx project is AtomBusMon.xise. The Makefile is Makefile.6502mon.
+By undefining CPUEMBEDDED it is possible to build a passive bus monitor that would work with a processor that was not socketed. This has only been done so far for the 6502 (ice6502mon).
 
 The functionality that is dropped in this mode is:
 * Access to the processor registers (regs)
