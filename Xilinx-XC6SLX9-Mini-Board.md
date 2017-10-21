@@ -1,4 +1,4 @@
-The Godils are no longer made so a new FPGA board was needed to continue the project. There are some Chinese Vendors that make suitable boards which are described as follows
+The Godils are no longer made so a new FPGA board was needed to continue the project. There are some Chinese Vendors that make suitable boards which are described as follows:
 
 XC6SLX9 Mini Board is an easy-to-use FPGA platform based on Xilinx Spartan 6 series  FPGA. It was initially designed for low cost with a everyone affordable price.Up to 72 I/O breakout makes it suitable in high pin count applications. You can connect the I/Os to your  peripheral module with several flying wires to quickly build a prototype project. Also, one USB to UART bridge is integrated on board, only a USB cable is needed for power supply and data communication. Because of its compact size and abundant I/Os, it can be easily embedded in your design as a core. 
 
