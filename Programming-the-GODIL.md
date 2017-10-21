@@ -56,7 +56,7 @@ In the iMPACT GUI:
   * Readback
   * Get Device Checksum
   * Read Device Status
-* Double clock on Program
+* Double click on Program
 * Click OK in the "Device Programming Properties" dialogue (the defaults are fine)
 * You should now see a progress dialogue, and programming should take about 1 minute
 * At the end you should get a "Program Successful" message
