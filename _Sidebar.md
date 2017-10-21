@@ -6,6 +6,7 @@ Hardware
 * [[ICE-T65]]
 * [[ICE-T80]]
 * [[ICE-6809]]
+* [[Programming-Prerequisites]]
 * [[Xilinx-XC6SLX9-Mini-Board]]
 
 User Manual
