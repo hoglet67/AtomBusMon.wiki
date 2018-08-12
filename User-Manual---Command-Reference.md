@@ -373,6 +373,8 @@ The linux utility srec_cat can be used to convert an arbitrary file into suitabl
 ``` 
 This will turn a binary file (somefile) into srecord format (solefile.srec), with a loading address in memory of 0x1900.
 
+Note, the srec command was added in the V0.73 release of the firmware.
+
 ## step (s)
 
 Single steps one or more instructions.
