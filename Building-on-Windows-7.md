@@ -1,4 +1,4 @@
-This page contains some notes that Phill Harvey Smith (prime) posted on Stardot covering building on Windows 7:
+This page contains some notes that Phill Harvey-Smith (prime) posted on Stardot covering building on Windows 7:
 
 The original notes were posted [here](https://stardot.org.uk/forums/viewtopic.php?f=44&t=9655&start=570#p186385).
 
