@@ -22,6 +22,7 @@ Software design notes
 * [[Firmware Overview]]
 * [[Toolchain]]
 * [[Compiling firmware]]
+* [[Building on Windows 7]]
 
 [[Links]]
 
