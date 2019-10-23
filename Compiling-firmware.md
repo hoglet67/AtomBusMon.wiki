@@ -1,16 +1,17 @@
 ## Introduction
 
-There are five emulators implemented:
-* ice6502 - ICE for the 65C02.
+There are several emulators implemented:
+* ice6502 - ICE for the 6502.
+* ice65c02 - ICE for the 65C02.
 * ice6809 - ICE for the 6809E.
 * icez80 - ICE for the Z80.
-* ice6502fast - a version of ICE-T65 that uses PLL clock synchronization; this will only work if the target system has a continuous clock. It will not work in the BBC Micro where the CPU clock varies between 1 and 2 MHz. This design will reliably run a 4MHz in the Acorn Atom.
-* ice6502mon - a simpler bus monitor that works against a soldered-in 6502.
 
-These are supported on three hardware platforms:
-* GODIL 250
-* GODIL 500
-* LX9 Core Board with Jason Flynn's level shifters shim
+These are supported on several hardware platforms:
+* godil_250 - GODIL 250
+* godil_500 - GODIL 500
+* lx9_jason - LX9 Core Board with Jason Flynn's level shifters shim
+* lx9_jason_flipped - LX9 Core Board with Jason Flynn's level shifters shim (rotated 180 degrees)
+* lx9_dave - LX9 Core Board with Dave's family of active level shifters (CPU specific adapters)
 
 ### Prerequisites
 
@@ -58,9 +59,9 @@ https://github.com/hoglet67/AtomBusMon/blob/master/firmware/AtomBusMon.c
 
 There is some use of conditional compilation to build a specific target:
 
-**#ifdef CPUEMBEDDED**
+**#ifdef CPU_EMBEDDED**
 
-By undefining CPUEMBEDDED it is possible to build a passive bus monitor that would work with a processor that was not socketed. This has only been done so far for the 6502 (ice6502mon).
+By undefining CPU_EMBEDDED it is possible to build a passive bus monitor that would work with a processor that was not socketed. This has only been done so far for the 6502 (ice6502mon).
 
 The functionality that is dropped in this mode is:
 * Access to the processor registers (regs)
@@ -70,7 +71,10 @@ The functionality that is dropped in this mode is:
 
 This includes extra code to display the current value of the address bus on an LCD. That functionality is not currently enabled in the Xilinx VHDL designs.
 
-**#if (CPU == 6502 | Z80 | 6809)**
+**#ifdef CPU_6502**
+**#ifdef CPU_65C02**
+**#ifdef CPU_Z80**
+**#ifdef CPU_6809**
 
 This makes customization specific to a target, for example:
 * Setting the emulator name
