@@ -21,16 +21,18 @@ https://github.com/hoglet67/AtomBusMon/blob/dev/kicad/z80/v1/manufacturing/manuf
 | 330R | [Farnell 2908405](https://uk.farnell.com/bourns/cr0805-fx-3300elf/res-330r-1-0805-thick-film/dp/2908405) | 3 | R7-R9 | min order 10 |
 | 22K | [Farnell 2008386](https://uk.farnell.com/bourns/cr0805-fx-2202elf/res-22k-1-0-125w-0805-thick-film/dp/2008386) | 6 | R1-R6 | min order 10 |
 
-Important Note: R10,R12,R13 should not be fitted
+Note: R10,R12,R13 should not be fitted
 
 ## Capacitors
 
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
-| 100nF 0805 multilayer ceramic | [Farnell 1907331](https://uk.farnell.com/tdk/c2012x7r2a104k125aa/cap-0-1-f-100v-10-x7r-0805/dp/1907331) | 12 | C1-12 | min order 5 |
-| 10uF >16V 0805 electrolytic |  [Farnell 2917914](https://uk.farnell.com/panasonic/eca2am100i/cap-10uf-100v-alu-elec-radial/dp/2917914)| 2 | C13-14 | min order 5 |
+| 100nF 0805 multilayer ceramic | [Farnell 3013478](https://uk.farnell.com/samsung-electro-mechanics/cl21b104mbcnnnc/cap-0-1uf-50v-mlcc-0805/dp/3013478) | 12 | C1-12 | min order 10 |
+| 10uF 0805 multilayer ceramic | [Farnell 2917914](https://uk.farnell.com/samsung-electro-mechanics/cl21a106koqnnne/cap-10uf-16v-mlcc-0805/dp/3013453)| 2 | C13-14 | min order 5 |
 
-Important Note: C15 should not be fitted
+Note: C15 should not be fitted
+
+Note: 10uF 16V 0805 Electrolitic can be used for C13/14, but be careful about orientation.
 
 ## Semiconductors
 
