@@ -1,6 +1,6 @@
 ## Introduction
 
-Some photos of the Z80 CPU Adapter can be found [here](https://stardot.org.uk/forums/viewtopic.php?p=250095#p250095).
+Some photos of the completed Z80 CPU Adapter can be found [here](https://stardot.org.uk/forums/viewtopic.php?p=250095#p250095).
 
 ## Schematics
 
