@@ -20,7 +20,7 @@ Note: The above links point to the current dev branch
 
 ## Bill of Materials
 
-## Resistors
+### Resistors
 
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
@@ -30,7 +30,7 @@ Note: The above links point to the current dev branch
 
 Note: R10,R12,R13 should not be fitted
 
-## Capacitors
+### Capacitors
 
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
@@ -41,7 +41,7 @@ Note: C15 should not be fitted.
 
 Note: 10uF 16V 0805 Electrolitic can be used for C13/14, but be careful about orientation.
 
-## Semiconductors
+### Semiconductors
 
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
@@ -50,7 +50,7 @@ Note: 10uF 16V 0805 Electrolitic can be used for C13/14, but be careful about or
 | PMEG3010BEA 30V 1A SOT323 Schottky Diode | [Farnell 8737991](https://uk.farnell.com/nexperia/pmeg3010bea-115/diode-schottky-sod-323/dp/8737991) | 2 | D4-D5 | min order 5 |
 | 74LVC4245AD | [Farnell 2444916](https://uk.farnell.com/nexperia/74lvc4245ad-118/transceiver-non-inverting-soic/dp/2444916) | 6 | U2-U7 |  |
 
-## 40-pin DIP SMT Header
+### 40-pin DIP SMT Header
 
 There are two options here:
 
@@ -66,7 +66,7 @@ In both cases, stacking an additional 40-pin DIP socket to raise the board heigh
 
 I have used the second option myself, but when removing the device sometimes the pins are left in the host.
 
-## Misc
+### Misc
 
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
@@ -74,6 +74,13 @@ I have used the second option myself, but when removing the device sometimes the
 | 1x2 pin, 1x3 pin right angled male 0.1" header  | [Farnell 2356180](https://uk.farnell.com/wurth-elektronik/61300611021/header-2-54mm-pin-tht-r-a-6way/dp/2356180) | 1 | P3, LK1 | break as required |
 | right angle tactile switch | [Spiratronics](http://spiratronics.com/right-angle-tactile-switch-long-button.html) | 2 | SW1-2 | 5.85mm button length |
 
+## FPGA Module
+
+[Xilinx FPGA SPartan 6 XS6SLX9 Core Board](https://www.ebay.com/itm/Xilinx-XC6SLX9-Spartan-6-FPGA-Core-Board-Nano-Size-/111640406811) (eBay seller eepizza, price ~£25)
+
+## Xilinx Programming Cable
+
+[Xilinx USB Platform Cable Clone](https://www.ebay.co.uk/itm/Xilinx-Platform-USB-Download-Cable-Jtag-Programmer-for-FPGA-CPLD-C-Mod-XC2C64A/281641090853) (eBay seller t-mall2013, price ~£20)
 
 ## Assembly Instructions
 
