@@ -30,16 +30,18 @@ They also used the same type of level shifter as the GODIL, which uses strong (1
 
 ## Active Level Shifters (new in October 2019)
 
-To improve system compatibility, a new family of level shifters has been designed.
+To improve system compatibility, a new family of CPU adapters using active level shifers is being designed.
 
 There are currently three varients of this:
-- a 6502/65C02 adapter
-- a Z80 adapter
-- a 6809E adapter
+- a 6502/65C02 CPU adapter
+- a Z80 CPU adapter
+- a 6809E CPU adapter
 
-You can see some pictures of the 6502 version [here](https://stardot.org.uk/forums/viewtopic.php?p=249975#p249975).
+You can see some pictures of the 6502 adapter [here](https://stardot.org.uk/forums/viewtopic.php?p=249975#p249975).
 
-You can see some pictures of the Z80 version [here](https://stardot.org.uk/forums/viewtopic.php?p=250095#p250095).
+You can see some pictures of the Z80 adapter [here](https://stardot.org.uk/forums/viewtopic.php?p=250095#p250095).
+
+The 6809E adapter is still in development.
 
 As of writing in October 2019, these are currently being tested by a few people, but already the results look good.
 
