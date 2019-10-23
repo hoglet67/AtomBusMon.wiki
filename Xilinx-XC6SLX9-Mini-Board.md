@@ -22,8 +22,7 @@ Features :
 
 ## Passive Level Shifter (obsolete)
 
-The first application of this board was with a passive (FET based) level shifter designed by Jason Flynn. There are some photo here:
-https://stardot.org.uk/forums/viewtopic.php?p=175475#p175475
+The first application of this board was with a passive (FET based) level shifter designed by Jason Flynn. There are some photo [here](https://stardot.org.uk/forums/viewtopic.php?p=175475#p175475).
 
 Jason did a limited run of these board, and they are no longer available.
 
@@ -38,19 +37,15 @@ There are currently three varients of this:
 - a Z80 adapter
 - a 6809E adapter
 
-You can see some pictures of the 6502 version here:
-https://stardot.org.uk/forums/viewtopic.php?p=249975#p249975
+You can see some pictures of the 6502 version [here](https://stardot.org.uk/forums/viewtopic.php?p=249975#p249975).
 
-You can see some pictures of the Z80 version here:
-https://stardot.org.uk/forums/viewtopic.php?p=250095#p250095
+You can see some pictures of the Z80 version [here](https://stardot.org.uk/forums/viewtopic.php?p=250095#p250095).
 
 As of writing in October 2019, these are currently being tested by a few people, but already the results look good.
 
-An update on the testing of the Z80 is here:
-https://stardot.org.uk/forums/viewtopic.php?p=251140#p251140
+An update on the testing of the Z80 can be found [here](https://stardot.org.uk/forums/viewtopic.php?p=251140#p251140).
 
-An update on the testing of the 6502 is here:
-https://stardot.org.uk/forums/viewtopic.php?p=251353#p251353
+An update on the testing of the 6502 can be found [here](https://stardot.org.uk/forums/viewtopic.php?p=251353#p251353).
 
 The new design uses a multiboot firmware image that reads the ID links on the adapter board and boots to the appropriate processor. So all that's needed to reconfigure from one CPU to another is to switch over the adapter board.
 
