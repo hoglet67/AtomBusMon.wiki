@@ -54,15 +54,3 @@ The new design uses a multiboot firmware image that reads the ID links on the ad
 For more information on these board, contact hoglet via the stardot forums.
 
 
-
-
-
-
-
-
-
-You will need a level shifter board to go with this board. Two designs are available depending if you want the USB cable coming out the top or bottom of the two board sandwich. These are:
-* lx9_jason
-* lx9_jason_flipped
-
-
