@@ -9,7 +9,8 @@ Some photos of the completed Z80 CPU Adapter can be found [here](https://stardot
 
 ## Gerbers
 
-https://github.com/hoglet67/AtomBusMon/blob/dev/kicad/z80/v1/manufacturing/manufacturing.zip
+- [github](https://github.com/hoglet67/AtomBusMon/blob/dev/kicad/z80/v1/manufacturing/manufacturing.zip)
+- [raw.githack.com](https://raw.githack.com/hoglet67/AtomBusMon/dev/kicad/z80/v1/manufacturing/manufacturing.zip)
 
 ## Bill of Materials
 
