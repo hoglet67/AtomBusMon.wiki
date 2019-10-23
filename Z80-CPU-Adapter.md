@@ -41,7 +41,7 @@ Note: 10uF 16V 0805 Electrolitic can be used for C13/14, but be careful about or
 | 3mm Red LED | [Farnell 1581113](https://uk.farnell.com/multicomp/mcl034md/led-3mm-he-red-9-8mcd-625nm/dp/1581113) | 1 | D1 | min order 5|
 | 3mm Green LED | [Farnell 1581123](https://uk.farnell.com/multicomp/mcl034gt/led-3mm-32-green/dp/1581123) | 2 | D2-D3 | min order 5 |
 | PMEG3010BEA 30V 1A SOT323 Schottky Diode | [Farnell 8737991](https://uk.farnell.com/nexperia/pmeg3010bea-115/diode-schottky-sod-323/dp/8737991) | 2 | D4-D5 | min order 5 |
-| 74LVC4245AD | [Farnell 2444916](https://uk.farnell.com/nexperia/74lvc4245ad-118/transceiver-non-inverting-soic/dp/2444916) | 5 | U2-U6 |  |
+| 74LVC4245AD | [Farnell 2444916](https://uk.farnell.com/nexperia/74lvc4245ad-118/transceiver-non-inverting-soic/dp/2444916) | 6 | U2-U7 |  |
 
 ## 40-pin DIP SMT Header
 
@@ -64,7 +64,7 @@ I have used the second option myself, but when removing the device sometimes the
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
 | 2x20 pin straight female 0.1" header | [Farnell 2827916](https://uk.farnell.com/wurth-elektronik/61304021821/connector-rcpt-40pos-2row-2-54mm/dp/2827916) | 2 | P1,P2 | |
-| 1x2 pin, 1x3 pin right angled male 0.1" header  | [Farnell 2356177](https://uk.farnell.com/wurth-elektronik/61300311021/header-2-54mm-pin-tht-r-a-3way/dp/2356177) | 2 | P3, LK1 | break as required |
+| 1x2 pin, 1x3 pin right angled male 0.1" header  | [Farnell 2356180](https://uk.farnell.com/wurth-elektronik/61300611021/header-2-54mm-pin-tht-r-a-6way/dp/2356180) | 1 | P3, LK1 | break as required |
 | right angle tactile switch | [Spiratronics](http://spiratronics.com/right-angle-tactile-switch-long-button.html) | 2 | SW1-2 | 5.85mm button length |
 
 
@@ -75,11 +75,27 @@ Important Note: the following components should be not be fitted:
 - C15
 
 Components should be fitted in the following order:
-# SMT ICs
-# SMT Discretes
-# Through-hold components
-# 40 Pin SMT DIP Header
+- SMT ICs
+- SMT Discretes
+- Through-hold components
+- 40 Pin SMT DIP Header
+
+It is suggested to fit the ICs first, so they can be drag soldered without the nearby discrete components getting in the way.
+
+Pay attention to the orientation of the 74LVC4245AD devices (U2-7) and they are not all the same. The orientation of U5 is not marked, but should be the same a U6 and U7.
+
+Pay particular attention to the orientation of the two schottky diodes (D4,D5). The marked bar is quite faint, but this end should face the ouside of the board (allowing current to flow into the FPGA board from the adapter)
 
 ## FPGA Firmware
 
+Here is a link to a pre-release of the multi-boot firmware
 https://github.com/hoglet67/AtomBusMon/releases/tag/icemulti_1
+
+This needs to be programmed into the FLASH on the eepizza board, so you'll need a Xilinx programming cable.
+
+The FLASH on the eepizza board is a W25Q32V part
+
+The eepizza board need to be powered during programming, this can be done by connecting a USB cable.
+
+The eepizza board should be programmed without the level shifter attached, otherwise it's hard to get to the programming connector. I usually desolder the connector and replace it with a right-angle version mounted on the solder side.
+
