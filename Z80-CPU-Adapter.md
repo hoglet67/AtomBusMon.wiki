@@ -38,9 +38,10 @@ Note: 10uF 16V 0805 Electrolitic can be used for C13/14, but be careful about or
 
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
-| 3mm Red LED | [Farnell 1581113](https://uk.farnell.com/multicomp/mcl034md/led-3mm-he-red-9-8mcd-625nm/dp/1581113) | 1 | D1 | |
-| 3mm Green LED | [Farnell 1581123](https://uk.farnell.com/multicomp/mcl034gt/led-3mm-32-green/dp/1581123) | 2 | D2-D3 | |
-| PMEG3010BEA 30V 1A SOT323 Schottky Diode | [Farnell 8737991](https://uk.farnell.com/nexperia/pmeg3010bea-115/diode-schottky-sod-323/dp/8737991) | 2 | D4-D5 | min order 5 |
+| 3mm Red LED | [Farnell 1581113](https://uk.farnell.com/multicomp/mcl034md/led-3mm-he-red-9-8mcd-625nm/dp/1581113) | 1 | D1 | min order 5|
+| 3mm Green LED | [Farnell 1581123](https://uk.farnell.com/multicomp/mcl034gt/led-3mm-32-green/dp/1581123) | 2 | D2-D3 | min order 5 |
+| PMEG3010BEA  
+30V 1A SOT323 Schottky Diode | [Farnell 8737991](https://uk.farnell.com/nexperia/pmeg3010bea-115/diode-schottky-sod-323/dp/8737991) | 2 | D4-D5 | min order 5 |
 | 74LVC4245AD | [Farnell 2444916](https://uk.farnell.com/nexperia/74lvc4245ad-118/transceiver-non-inverting-soic/dp/2444916) | 5 | U2-U6 |  |
 
 ## 40-pin DIP SMT Header
