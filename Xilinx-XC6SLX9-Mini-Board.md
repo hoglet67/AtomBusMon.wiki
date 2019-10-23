@@ -28,7 +28,7 @@ Jason did a limited run of these board, and they are no longer available.
 
 They also used the same type of level shifter as the GODIL, which uses strong (1.5K) pullups which cause compatibility issues in many system.
 
-# Active Level Shifters
+## Active Level Shifters (new in October 2019)
 
 To improve system compatibility, a new family of level shifters has been designed.
 
