@@ -8,7 +8,7 @@ GODIL Hardware (now obsolete)
 * [[ICE-T80]]
 * [[ICE-6809]]
 
-XC6SLX9 Mini Board (eepizza) Hardware
+XC6SLX9 Mini Board (eepizza)
 * [[Xilinx-XC6SLX9-Mini-Board]]
 
 User Manual
