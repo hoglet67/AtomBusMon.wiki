@@ -15,17 +15,11 @@ https://github.com/hoglet67/AtomBusMon/blob/dev/kicad/z80/v1/manufacturing/manuf
 
 ## Resistors
 
-All resistors are standard metal film (0.3W or 0.6W) 1%
-
-E.g. Multicomp MCMF series from Farnell
-
-Here's a link to a [Farnell Search](https://uk.farnell.com/w/c/passive-components/resistors-fixed-value/through-hole-resistors/prl/results?resistance=0ohm|330ohm|22kohm&product-range=mcmf-series&range=exc-delivery-surcharge&sort=P_ATT_BASE_VALUE_1000194_EN_GB) for all the values below:
-
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
-| 0R |  | 2 | R11,R14 |  |
-| 330R |  | 3 | R7-R9 |  |
-| 22K |  | 6 | R1-R6 |  |
+| 0R | [Farnell 2008388](https://uk.farnell.com/bourns/cr0805-j-000elf/res-0r0-5-0-125w-0805-thick-film/dp/2008388) | 2 | R11,R14 |  |
+| 330R | [Farnell 2908405](https://uk.farnell.com/bourns/cr0805-fx-3300elf/res-330r-1-0805-thick-film/dp/2908405) | 3 | R7-R9 | min order 10 |
+| 22K | [Farnell 2008386](https://uk.farnell.com/bourns/cr0805-fx-2202elf/res-22k-1-0-125w-0805-thick-film/dp/2008386) | 6 | R1-R6 | min order 10 |
 
 ## Capacitors
 
@@ -40,15 +34,29 @@ Here's a link to a [Farnell Search](https://uk.farnell.com/w/c/passive-component
 |-------------------|----------|----------|----------|-------|
 | 3mm Red LED | [Farnell 1581113](https://uk.farnell.com/multicomp/mcl034md/led-3mm-he-red-9-8mcd-625nm/dp/1581113) | 1 | D1 | |
 | 3mm Green LED | [Farnell 1581123](https://uk.farnell.com/multicomp/mcl034gt/led-3mm-32-green/dp/1581123) | 2 | D2-D3 | |
-| 
+| PMEG3010BEA 30V 1A SOT323 Schottky Diode | (Farnell 8737991)[https://uk.farnell.com/nexperia/pmeg3010bea-115/diode-schottky-sod-323/dp/8737991] | 2 | D4-D5 | min order 5 |
 | 74LVC4245AD | (Farnell 2444916)[https://uk.farnell.com/nexperia/74lvc4245ad-118/transceiver-non-inverting-soic/dp/2444916] | 5 | U2-U6 |  |
+
+## 40-pin DIP SMT Header
+
+Option 1:
+- A Precidip 40-pin SMT DIP Header (150-10-640-00-106161) (Digikey)[https://www.digikey.co.uk/product-detail/en/preci-dip/150-10-640-00-106161/1212-1074-ND/3757324]
+
+Option 2:
+- A Precidip 40-pin SMT DIP Socket (110-87-640-41-105101) (RS 702-0622)[https://uk.rs-online.com/web/p/dil-sockets/7020622]
+- 2x20 Precidip male-male turned pin header pins (Spiratronics)[http://spiratronics.com/turned-pin-single-row-header-plug-20-way.html]
 
 ## Misc
 
-| 40-pin DIP SMT Header |  | 1 | U1 |  |
 | 2x20 pin straight female 0.1" header | [Farnell 2827916](https://uk.farnell.com/wurth-elektronik/61304021821/connector-rcpt-40pos-2row-2-54mm/dp/2827916) | 2 | P1,P2 | |
 | 1x2 pin, 1x3 pin right angled male 0.1" header  | [Farnell 2356177](https://uk.farnell.com/wurth-elektronik/61300311021/header-2-54mm-pin-tht-r-a-3way/dp/2356177) | 2 | P3, LK1 | break as required |
-| 6mm tactile switch | [Spiratronics](http://spiratronics.com/miniature-square-tactile-switch-9.5mm.html) | 2 | SW1-3 | 9.5mm button length* |
+| right angle tactile switch | [Spiratronics](http://spiratronics.com/right-angle-tactile-switch-long-button.html) | 2 | SW1-2 | 5.85mm button length |
+
+
+For the 40-pin DIP Header I found two options:
+1. A Precidip 
+
+
 
 ## Assembly Instructions
 
