@@ -17,7 +17,7 @@ https://github.com/hoglet67/AtomBusMon/blob/dev/kicad/z80/v1/manufacturing/manuf
 
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
-| 0R | [Farnell 2008388](https://uk.farnell.com/bourns/cr0805-j-000elf/res-0r0-5-0-125w-0805-thick-film/dp/2008388) | 2 | R11,R14 |  |
+| 0R | [Farnell 2008388](https://uk.farnell.com/bourns/cr0805-j-000elf/res-0r0-5-0-125w-0805-thick-film/dp/2008388) | 2 | R11,R14 | min order 10 |
 | 330R | [Farnell 2908405](https://uk.farnell.com/bourns/cr0805-fx-3300elf/res-330r-1-0805-thick-film/dp/2908405) | 3 | R7-R9 | min order 10 |
 | 22K | [Farnell 2008386](https://uk.farnell.com/bourns/cr0805-fx-2202elf/res-22k-1-0-125w-0805-thick-film/dp/2008386) | 6 | R1-R6 | min order 10 |
 
