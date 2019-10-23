@@ -1,8 +1,6 @@
 The Godils are no longer made so a new FPGA board was needed to continue the project.
 
-The XC6SLX9 Mini Board can be obtained from the ebey vendor eepizza for ~£25:
-https://www.ebay.co.uk/itm/Xilinx-FPGA-Spartan-6-XC6SLX9-Core-Board/111640406811
-
+The (XC6SLX9 Mini Board)[https://www.ebay.co.uk/itm/Xilinx-FPGA-Spartan-6-XC6SLX9-Core-Board/111640406811] can be obtained from the ebay vendor eepizza for ~£25.
 
 ## Overview of the XC6SLX9 Mini Board
 
