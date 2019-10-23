@@ -10,6 +10,10 @@ GODIL Hardware (now obsolete)
 
 XC6SLX9 Mini Board (eepizza)
 * [[Xilinx-XC6SLX9-Mini-Board]]
+* [[6502/65C02 CPU Adapter]]
+* [[Z80 CPU Adapter]]
+* [[6809E CPU Adapter]]
+
 
 User Manual
 * [[Introduction|User Manual - Introduction]]
