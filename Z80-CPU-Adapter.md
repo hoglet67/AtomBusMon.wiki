@@ -2,6 +2,8 @@
 
 Some photos of the completed Z80 CPU Adapter can be found [here](https://stardot.org.uk/forums/viewtopic.php?p=250095#p250095).
 
+(taken before R11 was fitted)
+
 ## Schematics
 
 - [github](https://github.com/hoglet67/AtomBusMon/blob/dev/kicad/z80/v1/z80_adapter.pdf)
