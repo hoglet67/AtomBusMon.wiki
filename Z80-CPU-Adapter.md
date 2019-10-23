@@ -53,12 +53,12 @@ Note: 10uF 16V 0805 Electrolitic can be used for C13/14, but be careful about or
 There are two options here:
 
 Option 1:
-- A Precidip 40-pin SMT DIP Header (150-10-640-00-106161) ([Digikey](https://www.digikey.co.uk/product-detail/en/preci-dip/150-10-640-00-106161/1212-1074-ND/3757324))
+- A Preci-Dip 40-pin SMT DIP Header (150-10-640-00-106161) ([Digikey](https://www.digikey.co.uk/product-detail/en/preci-dip/150-10-640-00-106161/1212-1074-ND/3757324))
 - this is the header used on the GODILs
 
 Option 2:
-- A Precidip 40-pin SMT DIP Socket (110-87-640-41-105101) ([RS](https://uk.rs-online.com/web/p/dil-sockets/7020622))
-- 2x Precidip 20-pin male-male turned pin header (860-80-020-10-001101) ([Spiratronics](http://spiratronics.com/turned-pin-single-row-header-plug-20-way.html))
+- A Preci-Dip 40-pin SMT DIP Socket (110-87-640-41-105101) ([RS](https://uk.rs-online.com/web/p/dil-sockets/7020622))
+- 2x Preci-Dip 20-pin male-male turned pin header strips (860-80-020-10-001101) ([Spiratronics](http://spiratronics.com/turned-pin-single-row-header-plug-20-way.html))
 
 In both cases, stacking an additional 40-pin DIP socket to raise the board height is usually needed.
 
