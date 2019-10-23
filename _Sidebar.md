@@ -1,13 +1,15 @@
 [Introduction and Overview](Home)
 
-Hardware
+GODIL Hardware (now obsolete)
 * [[Purchasing the GODIL]]
 * [[Programming-Prerequisites]]
 * [[Programming the GODIL]]
-* [[Xilinx-XC6SLX9-Mini-Board]]
 * [[ICE-T65]]
 * [[ICE-T80]]
 * [[ICE-6809]]
+
+XC6SLX9 Mini Board (eepizza) Hardware
+* [[Xilinx-XC6SLX9-Mini-Board]]
 
 User Manual
 * [[Introduction|User Manual - Introduction]]
