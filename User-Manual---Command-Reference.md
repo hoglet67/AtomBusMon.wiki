@@ -316,6 +316,8 @@ This is useful when single stepping, to step over a subroutince call, or to exit
 
 The breakpoint is marked as transient, meaning it is automatically deleted when it is hit.
 
+Note, the next command was added in the V0.85 release of the firmware.
+
 ## rdm (rd)
 
 Reads a single host memory address.
@@ -373,6 +375,8 @@ Legal values are:
 - 3 - disable NMI and disable INT/IRQ
 
 If called without parameters, the current value is returned.
+
+Note, the special command was added in the V0.80 release of the firmware.
 
 ## srec (sr)
 
