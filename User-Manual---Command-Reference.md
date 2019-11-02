@@ -413,7 +413,7 @@ Single steps one or more instructions.
 
 _Usage: s \[ \<number of instructions\> \]_
 
-If \<number of instructions\> is omitted, the last specified value will be reused.
+If \<number of instructions\> is omitted, one instruction will be stepped.
 
 Example:
 ```
