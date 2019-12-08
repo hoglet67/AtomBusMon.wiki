@@ -90,7 +90,7 @@ Important Note: the following components should be not be fitted:
 
 R10,11,12,13 configure a 4-bit ID value, used by the multi-boot loader to recognise the adapter board type. For the Z80 Adapter board, fit only R11. This can be any low value (<1KB) resistor. I would recommend 330R, as these are used elsewhere.
 
-R14 and C15 provide an option for low pass filtering the clock signal. So far that has not proved necessary. So it's recommended to fit a 0R resistor for R14, and not fit C15 at all.
+R14 and C15 provide an option for low pass filtering the clock signal. So far that has not proved necessary. So it's recommended to fit a 0R resistor for R14, and not fit C15 at all. If needed, R14 can be replaced with 120R, and C15 47pF.
 
 Components should be fitted in the following order:
 - SMT ICs
