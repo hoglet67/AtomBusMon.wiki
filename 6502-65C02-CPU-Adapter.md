@@ -105,6 +105,7 @@ Pay particular attention to the orientation of the two schottky diodes (D4,D5). 
 If you struggle to solder fine-pitch parts, the three 74LVT125 devices (U7-9) can be omitted. You will loose two features:
 - the external trigger capability (which allows a breakpoint to be qualified by a function of two external signals)
 - the BEN capability (a RnW cannot now be tristated).
+
 If you do omit U7, make sure to bridge the solder-jumper JP1
 
 ## FPGA Firmware
