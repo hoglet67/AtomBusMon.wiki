@@ -25,7 +25,7 @@ Note: The above links point to the current dev branch
 |  Part Description | Supplier | Quantity | Part Ref | Notes |
 |-------------------|----------|----------|----------|-------|
 | 120R | [Farnell 2908387](https://uk.farnell.com/bourns/cr0805-fx-1200elf/res-120r-1-0805-thick-film/dp/2908387) | 1 | R14 | min order 10 |
-| 330R | [Farnell 2908405](https://uk.farnell.com/bourns/cr0805-fx-3300elf/res-330r-1-0805-thick-film/dp/2908405) | 5 | R7-R9,R10-R11 | min order 10 |
+| 330R | [Farnell 2908405](https://uk.farnell.com/bourns/cr0805-fx-3300elf/res-330r-1-0805-thick-film/dp/2908405) | 5 | R7-11 | min order 10 |
 | 22K | [Farnell 2008386](https://uk.farnell.com/bourns/cr0805-fx-2202elf/res-22k-1-0-125w-0805-thick-film/dp/2008386) | 12 | R1-6,15-20 | min order 10 |
 
 Note: R12,R13 should not be fitted
