@@ -72,7 +72,7 @@ I have used the second option myself, but when removing the device sometimes the
 |-------------------|----------|----------|----------|-------|
 | 2x20 pin straight female 0.1" header | [Farnell 2827916](https://uk.farnell.com/wurth-elektronik/61304021821/connector-rcpt-40pos-2row-2-54mm/dp/2827916) | 2 | P1,P2 | |
 | 1x2 pin, 1x3 pin right angled male 0.1" header  | [Farnell 2356180](https://uk.farnell.com/wurth-elektronik/61300611021/header-2-54mm-pin-tht-r-a-6way/dp/2356180) | 1 | P3, LK1 | break as required |
-| right angle tactile switch | [Spiratronics](http://spiratronics.com/right-angle-tactile-switch-long-button.html) | 2 | SW1-2 | 5.85mm button length |
+| right angle tactile switch | [Spiratronics](http://spiratronics.com/right-angle-tactile-switch-long-button.html) [Farnell 9471804](https://uk.farnell.com/multicomp/mcdtsa6-5n/tactile-switch-r-a-8-35mm-160g/dp/9471804) | 2 | SW1-2 | Spiratronics: 5.85mm button length;    Farnell: 8.35mm button length |
 
 ## FPGA Module
 
