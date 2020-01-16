@@ -3,7 +3,6 @@
 GODIL Hardware (now obsolete)
 * [[Purchasing the GODIL]]
 * [[Programming-Prerequisites]]
-* [[Programming the GODIL]]
 * [[ICE-T65]]
 * [[ICE-T80]]
 * [[ICE-6809]]
@@ -14,6 +13,8 @@ XC6SLX9 Mini Board (eepizza)
 * [[Z80 CPU Adapter]]
 * [[6809E CPU Adapter]]
 
+Tutorials:
+* [[Programming the FPGA Board in iMPACT]]
 
 User Manual
 * [[Introduction|User Manual - Introduction]]
