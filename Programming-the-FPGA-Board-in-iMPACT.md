@@ -50,11 +50,11 @@ https://github.com/hoglet67/AtomBusMon/blob/master/releases/500/Blank.mcs
 ### Prepare the "EEPIZZA" board for Programming
 
 * Plug the Xilinx programmer into your PC/Laptop.
-* ** At this point the LED on the programmer should light up red. If it doesn't, your Xilinx software is not correctly installed.**
+* **At this point the LED on the programmer should light up red. If it doesn't, your Xilinx software is not correctly installed.**
 * Remove any CPU adapter boards from the FPGA board.
 * Connect the 6-pin programming cable from the programmer to the FPGA board. 
 * Apply power to the FPGA board via the USB socket (from a PC or from a suitable 1A USB Power Supply)
-* ** At this point the LED on the programmer should change to green. If it doesn't, your Xilinx software is not correctly installed.**
+* **At this point the LED on the programmer should change to green. If it doesn't, your Xilinx software is not correctly installed.**
 
 ### Programming with iMPACT
 
