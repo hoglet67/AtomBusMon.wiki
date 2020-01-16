@@ -30,11 +30,15 @@ By following these steps, you avoid ever accidentally shorting an output to powe
 
 ### Programming the GODIL with iMPACT
 
-Start iMPACT:
+Start iMPACT.
+
+On Linux, run:
 ```
 source /opt/Xilinx/14.7/ISE_DS/settings32.sh;
 impact
 ```
+
+On Windows, start iMPACT by running the "Configure Device (iMPACT)" process from ISE, or from the Windows Start menu. 
 
 In the iMPACT GUI:
 
@@ -44,10 +48,12 @@ In the iMPACT GUI:
 * Click OK to close the "Device Programming Properties" dialog
 * Double click on the little box above the Green Xilinx Chip that is labelled SPI/BPI
 * Browse the releases folder and select the .mcs file you want to program
+  * the multiboot version for the "EEPIZZA" board is lx9_dave/icemulti/icemulti.mcs 
 * You should then get a "Select Attached SPI/BPI Dialog"
 * Select SPI PROM
   * M25P16 for the small xc3s250e based GODIL
   * M25P32 for the large xc3s500e based GODIL
+  * W25Q32BV for the xc6slx9 based "EEPIZZA" board
 * Single click on the SPI/BPI box - it should turn green, and on the left you should now see the following options:
   * Program
   * Verify
