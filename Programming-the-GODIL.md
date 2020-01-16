@@ -1,15 +1,30 @@
-### Download the appropriate .mcs file from the releases section:
+### Download the latest release ZIP package from:
+https://github.com/hoglet67/AtomBusMon/releases
 
-https://github.com/hoglet67/AtomBusMon/tree/master/releases
+The directory structure of the release ZIP package is:
+$BOARD/$CPU
 
-The structure of the releases directory is:
-/releases/$PART/$VERSION/$DATE
+The $BOARD folder represents the target FPGA board being used:
+* lx9_dave for the xc6slx9 based "EEPIZZA" board using Dave's CPU-Specific adapter board
+* lx9_jason for the xc6slx9 based "EEPIZZA" board using Jason's generic level shifter board
+* lx9_jason for the xc6slx9 based "EEPIZZA" board using Jason's generic level shifter board (rotated 180 degrees)
+* godil_250 for the small xc3s250e based GODIL
+* godil_500 for the large xc3s500e based GODIL
 
-Note: $PART is 250 for the small xc3s250e based GODIL, and 500 for the large xc3s500e based GODIL
- 
-The design Blank.mcs is described below.
+The $CPU folder selects the CPU being used:
+* ice6502 - for the NMOS 6502 CPU
+* ice65c02 - for the CMOS 65C02 CPU
+* ice6809 - for the 6809E CPU
+* icez80 - for the Z80 CPU
+* icemulti - contains all of the above with a multiboot loader
 
+Inside the $CPU folder are two files:
+* a .bit file
+* a .mcs file - this is the only file needed when programming into EEPROM on the FPGA board
+  
 ### Prepare the GODIL for Programming
+
+This section can be skipped if you have the "EEPIZZA" board
 
 One consideration when changing designs in the GODIL is that the power supply pins need to change. The safest way to do this is by programming an intermediate "blank" design that configures all pins as inputs.
 
@@ -28,7 +43,20 @@ In outline, the process is
 
 By following these steps, you avoid ever accidentally shorting an output to power or ground, as the pin assignments change.
 
-### Programming the GODIL with iMPACT
+The blank.mcs images are here:
+https://github.com/hoglet67/AtomBusMon/blob/master/releases/250/Blank.mcs
+https://github.com/hoglet67/AtomBusMon/blob/master/releases/500/Blank.mcs
+
+### Prepare the "EEPIZZA" board for Programming
+
+* Plug the Xilinx programmer into your PC/Laptop.
+* ** At this point the LED on the programmer should light up red. If it doesn't, your Xilinx software is not correctly installed.**
+* Remove any CPU adapter boards from the FPGA board.
+* Connect the 6-pin programming cable from the programmer to the FPGA board. 
+* Apply power to the FPGA board via the USB socket (from a PC or from a suitable 1A USB Power Supply)
+* ** At this point the LED on the programmer should change to green. If it doesn't, your Xilinx software is not correctly installed.**
+
+### Programming with iMPACT
 
 Start iMPACT.
 
@@ -66,3 +94,4 @@ In the iMPACT GUI:
 * Click OK in the "Device Programming Properties" dialogue (the defaults are fine)
 * You should now see a progress dialogue, and programming should take about 1 minute
 * At the end you should get a "Program Successful" message
+
