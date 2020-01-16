@@ -92,6 +92,6 @@ In the iMPACT GUI:
   * Read Device Status
 * Double click on Program
 * Click OK in the "Device Programming Properties" dialogue (the defaults are fine)
-* You should now see a progress dialogue, and programming should take about 1 minute
+* You should now see a progress dialogue, and programming should take about 1 minute (5 minutes for icemulti)
 * At the end you should get a "Program Successful" message
 
