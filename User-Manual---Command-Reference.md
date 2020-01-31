@@ -905,7 +905,6 @@ Interrupted
 >> 
 ```
 This can be avoided by using the _special_ command to temporarily mask interrupts. 
-```
 
 ## mode (mo)
 
