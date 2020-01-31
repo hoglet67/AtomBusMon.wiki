@@ -32,7 +32,7 @@ Note: this manual describes the functionality of firmware version 0.981 (and lat
 * [trigger (tri)](#trigger-tri)
 * [watchr (watchr)](#watchr-watchr)
 * [watchw (watchw)](#watchw-watchw)
-* [watchx (watch)](#watchx-wa)
+* [watchx (wa)](#watchx-wa)
 * [wr (wr)](#wr-wr)
 
 [6502 specific commands](#6502-specific-commands)
@@ -483,7 +483,7 @@ This is useful when single stepping, to step over a subroutince call, or to exit
 
 The breakpoint is marked as transient, meaning it is automatically deleted when it is hit.
 
-## rdm (rd)
+## rd (rd)
 
 Reads a single host memory address.
 
@@ -804,7 +804,7 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
 
-## wrm (wr)
+## wr (wr)
 
 Writes a single host memory address.
 
