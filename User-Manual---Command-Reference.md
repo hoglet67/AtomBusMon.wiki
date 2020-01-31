@@ -6,16 +6,22 @@
 * [breakwm (breakw)](#breakwm-breakw)
 * [breakx (break)](#breakx-break)
 * [clear (cl)](#clear-cl)
+* [compare (com)](#compare-com)
 * [continue (c)](#continue-c)
+* [copy (cop)](#copy-cop)
 * [crc (crc)](#crc-crc)
 * [dis (d)](#dis-d)
-* [fill (f)](#fill-f)
-* [help (h)](#help-h)
+* [fill (fi)](#fill-fi)
+* [flush (f)](#flush-f)
+* [help (he)](#help-he)
+* [history (h)](#history-h)
+* [load (l)](#load-l)
 * [mem (m)](#mem-m)
 * [next (n)](#next-n)
 * [rdm (rd)](#rdm-rd)
 * [regs (r)](#regs-r)
 * [reset (res)](#reset-res)
+* [save (sa)](#save-sa)
 * [special (sp)](#special-sp)
 * [srec (sr)](#srec-sr)
 * [step (s)](#step-s)
@@ -28,6 +34,9 @@
 * [wrm (wr)](#wrm-wr)
 
 [6502 specific commands](#6502-specific-commands)
+* [exec (e)](#exec-e)
+* [go (g)](#go-g)
+* [mode (mo)](#mode-mo)
 
 [6809 specific commands](#6809-specific-commands)
 
@@ -147,6 +156,10 @@ The clear command can be used in two ways:
 
 When a breakpoint is removed from the middle of the list, the remaining breakpoints are shuffled up so there is no gap.
 
+## compare (com)
+
+TODO
+
 ## continue (c)
 
 Resumes execution of the target code by switching the emulator back to running mode.
@@ -154,6 +167,10 @@ Resumes execution of the target code by switching the emulator back to running m
 _Usage: c \[ \<reset\> \]_
 
 If <reset> is non-zero, then the reset line on the processor will be asserted for approx 100us before execution is resumed.
+
+## copy (cop)
+
+TODO
 
 ## crc (crc)
 
@@ -207,7 +224,7 @@ C2D5 : LDX #01
 C2D7 : STX 06 
 ```
 
-## fill (f)
+## fill (fi)
 
 Fills a block of host memory with a fixed value.
 
@@ -223,43 +240,67 @@ Wr: 8000 to 81FF = 01
 ```
 This fills the Atom's screen memory with the character code for 'A'.
 
-## help (h)
+## flush (f)
+
+TODO
+
+## help (he)
 
 This displays the emulator name, version, build date and list of commands.
 
-_Usage: h_
+_Usage: he_
 
 Example:
 ```
->> h
-ICE-T65 In-Circuit Emulator version 0.72
-Compiled at 13:40:03 on Nov 15 2015
+>> he
+ICE-65C02 In-Circuit Emulator version 0.983
+Compiled at 16:13:16 on Jan 28 2020
 8 watches/breakpoints implemented
 Commands:
-    help
-    continue
-    regs
-    dis
-    fill
-    crc
-    mem
-    rdm
-    wrm
-    test
-    reset
-    step
-    trace
-    blist
-    breakx
-    watchx
-    breakrm
-    watchrm
-    breakwm
-    watchwm
-    clear
-    trigger
+   blist    
+   breakr   <address> [ <mask> [ <trigger> ] ]
+   breakw   <address> [ <mask> [ <trigger> ] ]
+   breakx   <address> [ <mask> [ <trigger> ] ]
+   clear    <address>
+   compare  <start> <end> <to>
+   continue [ <reset> ]
+   copy     <start> <end> <to>
+   crc      <start> <end>
+   dis      [ <start> [ <end> ] ]
+   fill     <start> <end> <data>
+   go       <address>
+   exec     <op1> [ <op2> [ <op3> ] ]
+   flush    
+   help     [ <command> ]
+   history  
+   load     <address>
+   mem      [ <address> ]
+   mode     [ <value> ]
+   next     
+   rd       [ <address> [ <count> ] ]
+   regs     
+   reset    
+   save     <start> <end>
+   special  [ <value> ]
+   srec     
+   step     [ <instructions> ]
+   test     <start> <end> [ <test num> ]
+   trace    [ <instructions> ]
+   trigger  [ <address> <trigger> ]
+   watchr   <address> [ <mask> [ <trigger> ] ]
+   watchw   <address> [ <mask> [ <trigger> ] ]
+   watchx   <address> [ <mask> [ <trigger> ] ]
+   wr       <address> <data> [ <count> ]
 >> 
 ```
+## history (h)
+
+TODO
+
+## load (l)
+
+TODO
+
 ## mem (m)
 
 Dumps a block 256 bytes of host memory in hex and ascii.
@@ -624,6 +665,18 @@ Wr: B002 = E3
 ```
 
 ## 6502 specific commands
+
+## exec (e)
+
+TODO
+
+## go (g)
+
+TODO
+
+## mode (mo)
+
+TODO
 
 There are no 6502 specific commands.
 
