@@ -173,6 +173,7 @@ Wr:  4023:FF  .
 >> com 8000 80ff 4000
 Compare failed: 8023:00  . /= 4023:FF  .
 >> 
+```
 
 ## continue (c)
 
