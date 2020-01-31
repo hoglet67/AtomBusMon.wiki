@@ -19,7 +19,7 @@ Install the dependencies described in [[Toolchain]]
 
 Clone the project:
 ```
-git clone https://github.com/hoglet67/AtomBusMon.git
+git clone --branch dev https://github.com/hoglet67/AtomBusMon.git
 ```
 
 ### Building a single emulator
