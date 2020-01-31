@@ -531,7 +531,7 @@ In this example, you can see the program counter is set to FF3F, which is the 65
 
 Saves a block of binary data.
 
-_Usage: save \<start\> \<end\>
+_Usage: save \<start\> \<end\>_
 
 \<start\> and \<end\> are inclusive.
 
@@ -831,13 +831,60 @@ TODO
 
 ## go (g)
 
-TODO
+This command updates the program counter to the specified address.
+
+_Usage: g <address>_
+
+Example:
+```
+>> c
+CPU free running...
+Interrupted
+07.372945 : E9F9 : 78       : SEI 
+>> regs
+6502 Registers:
+  A=00 X=00 Y=0A SP=01EE PC=E9F9
+  Status: ------Z-
+>> go e364
+07.372950 : E364 : A9 40    : LDA #$40
+>> regs
+6502 Registers:
+  A=00 X=00 Y=0A SP=01EE PC=E364
+  Status: -----IZ-
+>> s 5
+Stepping 5 instructions
+07.372952 : E366 : 8D 00 0D : STA $0D00
+07.372956 : E369 : 78       : SEI 
+07.372958 : E36A : A9 53    : LDA #$53
+07.372960 : E36C : 8D 8E FE : STA $FE8E
+07.372965 : E36F : 20 90 E5 : JSR $E590
+```
+Note, in a system that is making use of regular interrupts, the go command may give unpredicatable results, an interrupt may be taking after the go command
+
+Example:
+```
+>> c
+CPU free running...
+Interrupted
+09.278068 : E9F8 : 08       : PHP 
+>> regs
+6502 Registers:
+  A=00 X=00 Y=0A SP=01EF PC=E9F8
+  Status: ------Z-
+>> go e364
+09.278078 : E59E : 85 FC    : STA $FC
+>> 
+```
+This can be avoided by using the _special_ command to temporarily mask interrupts. 
+```
 
 ## mode (mo)
 
-TODO
+This is a BBC Micro command to initialize the System VIA, 6845 CTRC and 76489 sound chip. It's useful when debugging broken BBC Micros, to allow the screen RAM to be tested visually without 
 
-There are no 6502 specific commands.
+_Usage: mo \[ \<value\> \]
+
+The screen mode is controlled by \<value\> which default to 7 if ommitted.
 
 ## 6809 specific commands
 
