@@ -1,10 +1,12 @@
 # Table of Contents
 
+Note: this manual describes the functionality of firmware version 0.981 (and later). If you have an earlier version, please consider updating.
+
 [Generic Commands](#generic-commands)
 * [blist (bl)](#blist-bl)
-* [breakrm (breakr)](#breakrm-breakr)
-* [breakwm (breakw)](#breakwm-breakw)
-* [breakx (break)](#breakx-break)
+* [breakr (breakr)](#breakr-breakr)
+* [breakw (breakw)](#breakw-breakw)
+* [breakx (break)](#breakx-br)
 * [clear (cl)](#clear-cl)
 * [compare (com)](#compare-com)
 * [continue (c)](#continue-c)
@@ -18,7 +20,7 @@
 * [load (l)](#load-l)
 * [mem (m)](#mem-m)
 * [next (n)](#next-n)
-* [rdm (rd)](#rdm-rd)
+* [rd (rd)](#rd-rd)
 * [regs (r)](#regs-r)
 * [reset (res)](#reset-res)
 * [save (sa)](#save-sa)
@@ -28,10 +30,10 @@
 * [test (t)](#test-t)
 * [trace (tr)](#trace-tr)
 * [trigger (tri)](#trigger-tri)
-* [watchrm (watchr)](#watchrm-watchr)
-* [watchwm (watchw)](#watchwm-watchw)
-* [watchx (watch)](#watchx-watch)
-* [wrm (wr)](#wrm-wr)
+* [watchr (watchr)](#watchr-watchr)
+* [watchw (watchw)](#watchw-watchw)
+* [watchx (watch)](#watchx-wa)
+* [wr (wr)](#wr-wr)
 
 [6502 specific commands](#6502-specific-commands)
 * [exec (e)](#exec-e)
@@ -41,13 +43,13 @@
 [6809 specific commands](#6809-specific-commands)
 
 [Z80 specific commands](#z80-specific-commands)
-* [io (io)](#io-io)
-* [rdi (rdi)](#rdi-rdi)
-* [breakri (breakri)](#breakri-breakri)
-* [breakwi (breakwi)](#breakwi-breakwi)
-* [watchri (watchri)](#watchri-watchri)
-* [watchwi (watchwi)](#watchwi-watchwi)
-* [wri (wri)](#wri-wri)
+* [breaki (breaki)](#breaki-breaki)
+* [breako (breako)](#breako-breako)
+* [in (in)](#in-in)
+* [io (i)](#io-i)
+* [out (o)](#out-o)
+* [watchi (watchi)](#watchi-watchi)
+* [watcho (watcho)](#watcho-watcho)
 
 # Generic Commands
 
@@ -108,7 +110,7 @@ Trigger Codes:
 ```
 This can be manipulated with the trig command.
 
-## breakrm (breakr)
+## breakr (breakr)
 
 Sets a memory read breakpoint on an address, or range of addresses.
 
@@ -120,7 +122,7 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
  
-## breakwm (breakw)
+## breakw (breakw)
 
 Sets a memory write breakpoint on an address, or range of addresses
 
@@ -132,11 +134,11 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
 
-## breakx (break)
+## breakx (br)
 
 Sets an instruction execute breakpoint on an address, or range of addresses
 
-_Usage: break \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
+_Usage: br \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
 This is triggered when the the address of an opcode fetch ANDed with \<address mask\> matches \<address\>, and \<trigger condition\> is valid.
 
@@ -481,8 +483,6 @@ This is useful when single stepping, to step over a subroutince call, or to exit
 
 The breakpoint is marked as transient, meaning it is automatically deleted when it is hit.
 
-Note, the next command was added in the V0.85 release of the firmware.
-
 ## rdm (rd)
 
 Reads a single host memory address.
@@ -576,8 +576,6 @@ Legal values are:
 
 If called without parameters, the current value is returned.
 
-Note, the special command was added in the V0.80 release of the firmware.
-
 ## srec (sr)
 
 Uploads srecords into memory
@@ -604,8 +602,6 @@ The linux utility srec_cat can be used to convert an arbitrary file into suitabl
 % srec_cat somefile -binary -offset 0x1900 -data_only > somefile.srec
 ``` 
 This will turn a binary file (somefile) into srecord format (solefile.srec), with a loading address in memory of 0x1900.
-
-Note, the srec command was added in the V0.73 release of the firmware.
 
 ## step (s)
 
@@ -772,7 +768,7 @@ Trigger Codes:
 ```
 T0 and T1 refer to external trigger input pins on the GODIL.
 
-## watchrm (watchr)
+## watchr (watchr)
 
 Sets a memory read watchpoint on an address, or range of addresses.
 
@@ -784,7 +780,7 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
  
-## watchwm (watchw)
+## watchw (watchw)
 
 Sets a memory write watchpoint on an address, or range of addresses
 
@@ -796,7 +792,7 @@ If \<address mask\> is omitted, it defaults to FFFF.
 
 If \<trigger condition\> is omitted if defaults to F (trigger always).
 
-## watchx (watch)
+## watchx (wa)
 
 Sets an instruction execute watchpoint on an address, or range of addresses
 
@@ -929,50 +925,49 @@ The following additional commands relate to the Z80's seperate IO space commands
 
 There usage is identical to the  equivalent memory space commands.
 
+## breaki (breaki)
+
+Sets an IO "in" breakpoint on an address, or range of addresses.
+
+_Usage: breaki \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
+
+## breako (breako)
+
+Sets an IO "out" breakpoint on an address, or range of addresses.
+
+_Usage: breako \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
+
+## in (in)
+
+Reads a single host IO address.
+
+_Usage: in \<address\> \[ \<count\> \]_
+
+The optional count parameter causes the operation to be repeated multiple times. If omitted, count defaults to 1.
+
 ## io (io)
 
 Dumps a block 256 bytes of host IO space in hex and ascii.
 
 _Usage: io \[ \<start address\> \]_
 
-## rdi (rdi)
-
-Reads a single host IO address.
-
-_Usage: rdi \<address\> \[ \<count\> \]_
-
-The optional count parameter causes the operation to be repeated multiple times. If omitted, count defaults to 1.
-
-## breakri (breakri)
-
-Sets an IO read breakpoint on an address, or range of addresses.
-
-_Usage: breakri \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
-
-## breakwi (breakwi)
-
-Sets an IO write breakpoint on an address, or range of addresses.
-
-_Usage: breakwi \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
-
-## watchri (watchri)
-
-Sets an IO read watchpoint on an address, or range of addresses.
-
-_Usage: watchri \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
-
-## watchwi (watchwi)
-
-Sets an IO write watchpoint on an address, or range of addresses.
-
-_Usage: watchwi \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
-
-## wri (wri)
+## out (o)
 
 Writes a single host IO address.
 
-_Usage: wri \<address\> \<value\> \[ \<count\> \]_
+_Usage: o \<address\> \<value\> \[ \<count\> \]_
 
 The optional count parameter causes the operation to be repeated multiple times. If omitted, count defaults to 1.
 
+## watchi (watchi)
+
+Sets an IO "in" watchpoint on an address, or range of addresses.
+
+_Usage: watchi \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
+
+## watcho (watcho)
+
+Sets an IO "out" watchpoint on an address, or range of addresses.
+
+_Usage: watcho \<address\> \[ \<address mask\> \[ \<trigger condition\> \] \]_
 
