@@ -835,6 +835,31 @@ This command should be considered experimental, as sometimes the results can be 
 
 When executing this command, the 6502 will initially be paused part way through the current instruction. That instruction is allowed to complete, then the specified instruction is injected, then a JMP instruction is executed to return the PC back to the original value.
 
+Example:
+```
+13.615966 : E7D9 : 0A       : ASL A
+>> r
+6502 Registers:
+  A=40 X=00 Y=0A SP=01F3 PC=E7D9
+  Status: -------C
+>> exec a2 aa
+13.615975 : E7D9 : 0A       : ASL A
+>> r
+6502 Registers:
+  A=80 X=AA Y=0A SP=01F3 PC=E7D9
+  Status: N-------
+>> exec a2 ff
+13.615985 : E7D9 : 0A       : ASL A
+>> r
+6502 Registers:
+  A=00 X=FF Y=0A SP=01F3 PC=E7D9
+  Status: N------C
+>> 
+```
+This example illustrates the potential pitfalls of using the exec commands. The program is initially paused on an ASL instruction. The exec command is used to inject a LDX #$XX instruction (opcode 0xA2). Note that each time the instruction is "injected", the current instruction is re-executed (as evidenced by the accumulator changing). This is an unfortunate side effect of the current implementation.
+
+Please use this command with care, as it's very likely to go wrong.
+
 ## go (g)
 
 Updates the program counter to the specified address, ready to continue execution from that point.
