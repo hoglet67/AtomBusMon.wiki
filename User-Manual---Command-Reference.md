@@ -158,7 +158,21 @@ When a breakpoint is removed from the middle of the list, the remaining breakpoi
 
 ## compare (com)
 
-TODO
+Compares one block of memory with another.
+
+_Usage: com  \<start\> \<end\> \<to\>_
+
+\<start\> and \<end\> are inclusive.
+
+Example:
+```
+>> cop 8000 80ff 4000
+>> com 8000 80ff 4000
+>> wr 4023 ff
+Wr:  4023:FF  .
+>> com 8000 80ff 4000
+Compare failed: 8023:00  . /= 4023:FF  .
+>> 
 
 ## continue (c)
 
@@ -170,15 +184,61 @@ If <reset> is non-zero, then the reset line on the processor will be asserted fo
 
 ## copy (cop)
 
-TODO
+Copies one block of memory to another.
+
+_Usage: com  \<start\> \<end\> \<to\>_
+
+\<start\> and \<end\> are inclusive.
+
+Example:
+```
+>> fi 3000 6fff aa
+Wr: 3000 to 6FFF = AA
+>> m 3000
+3000 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3010 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3020 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3030 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3040 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3050 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3060 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3070 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3080 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+3090 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+30A0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+30B0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+30C0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+30D0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+30E0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+30F0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+>> cop 8000 bfff 3000
+>> m 3000
+3000 C9 01 F0 27 60 EA 60 0E 04 42 41 53 49 43 00 28  ...'`.`..BASIC.(
+3010 43 29 31 39 38 34 20 41 63 6F 72 6E 0A 0D 00 00  C)1984 Acorn....
+3020 80 00 00 00 03 27 01 0A 64 E8 10 25 11 05 0D 05  .....'..d..%....
+3030 0E 05 0F 05 10 D0 0C A9 41 85 0D 49 13 85 0E 49  ........A..I...I
+3040 05 85 0F A9 84 20 F4 FF 86 06 84 07 3A 20 F4 FF  ..... ......: ..
+3050 84 18 64 1F 9C 02 04 9C 03 04 A2 FF 86 23 A2 0A  ..d..........#..
+3060 8E 00 04 CA 8E 01 04 A9 78 8D 02 02 A9 B2 8D 03  ........x.......
+3070 02 58 4C 2D 8F 84 39 A0 01 B1 37 A0 F6 C9 F2 F0  .XL-..9...7.....
+3080 0C A0 F8 80 08 84 39 A0 01 B1 37 0A A8 B9 01 04  ......9...7.....
+3090 F0 3A 85 2B B9 00 04 80 0B A0 01 B1 2A F0 2D A8  .:.+........*.-.
+30A0 B2 2A 84 2B 85 2A A0 02 B1 2A D0 0A C4 39 D0 E9  .*.+.*...*...9..
+30B0 80 11 B1 2A F0 E3 D1 37 D0 DF C8 C4 39 D0 F3 B1  ...*...7....9...
+30C0 2A D0 D6 98 65 2A 85 2A 90 02 E6 2B 60 64 3D A5  *...e*.*...+`d=.
+30D0 18 85 3E A0 01 B1 3D C5 2B B0 0E A0 03 B1 3D 65  ..>...=.+.....=e
+30E0 3D 85 3D 90 EE E6 3E 80 EA D0 0A C8 B1 3D C5 2A  =.=...>......=.*
+30F0 90 E9 D0 01 60 A0 02 18 60 20 BE 96 A5 2D 48 20  ....`...` ...-H 
+>>
+```
 
 ## crc (crc)
 
 Calculates a CRC over a block of host memory.
 
-_Usage: crc \<start address\> \<end address\>_
+_Usage: crc \<start\> \<end\>_
 
-\<start address\> and \<end address\> are inclusive.
+\<start\> and \<end\> are inclusive.
 
 The CRC polynomial is the standard "Acorn Atom" CRC-16 polynomial. 
 
@@ -194,9 +254,11 @@ D67D is well-known in the Acorn Atom community as the CRC for Atom Basic.
 
 Disassembles the next 10 instruction in host memory.
 
-_Usage: d \[ \<start address\> \]_
+_Usage: d \[ \<start\> \[ \<end\> \] \]_
 
-If the start address is omitted \<start address\>, the disassembly will continue from the end of the previous disassembly, if there was one, or the current value of the program counter register.
+If \<start\> is omitted, the disassembly will continue from the end of the previous disassembly, if there was one, or the current value of the program counter register.
+
+If \<end\> is omitted, the next 10 instructions will be disassembled.
 
 Example:
 ```
@@ -228,13 +290,13 @@ C2D7 : STX 06
 
 Fills a block of host memory with a fixed value.
 
-_Usage: crc \<start address\> \<end address\> \<value\>_
+_Usage: fill \<start\> \<end\> \<data\>_
 
-\<start address\> and \<end address\> are inclusive.
+\<start\> and \<end\> are inclusive.
 
 Example:
 ```
->> f 8000 81ff 01
+>> fi 8000 81ff 01
 Wr: 8000 to 81FF = 01
 >> 
 ```
@@ -248,7 +310,7 @@ TODO
 
 This displays the emulator name, version, build date and list of commands.
 
-_Usage: he_
+_Usage: he \[ \<command\> \]_
 
 Example:
 ```
@@ -293,13 +355,70 @@ Commands:
    wr       <address> <data> [ <count> ]
 >> 
 ```
+This lists all available commands, and their arguments.
+
+Example:
+```
+>> he break
+   breakx   <address> [ <mask> [ <trigger> ] ]
+```
+This lists the arguments for a single command.
+
 ## history (h)
 
-TODO
+This lists the last 16 entries in the command history.
+
+_Usage: h
+
+Example:
+```
+>> h
+[1] d 8000
+[2] m 8000
+[3] s
+[4] h
+```
+
+It's possible to select one of the previous commands in the command history using the up and down cursor arrows. The command can also be edited in a limited fashion using backspace.
 
 ## load (l)
 
-TODO
+This loads a block of binary data to a specified address in memory.
+
+_Usage: load \<address\>_
+
+The transfer starts when the first character is received.
+
+The transfer ends when no character is received for 1 second.
+
+To use this command, you need a terminal program that provides a Send RAW file feature.
+
+Example:
+```
+>> fi 4000 40ff aa
+Wr: 4000 to 40FF = AA
+>> load 4000
+Send file now...
+Wrote 4000 to 4005
+>> m 4000
+4000 61 62 63 64 65 66 AA AA AA AA AA AA AA AA AA AA  abcdef..........
+4010 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4020 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4030 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4040 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4050 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4060 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4070 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4080 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4090 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40A0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40B0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40C0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40D0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40E0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40F0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+>> 
+```
 
 ## mem (m)
 
@@ -402,6 +521,41 @@ Resetting CPU
 >>
 ```
 In this example, you can see the program counter is set to FF3F, which is the 6502 reset vector on the Acorn Atom.
+
+## save (sa)
+
+Saves a block of binary data.
+
+_Usage: save \<start\> \<end\>
+
+\<start\> and \<end\> are inclusive.
+
+To use this command, you need a terminal program that provides a Receive RAW file feature (or alternatively, a log to file feature).
+
+Example:
+```
+>> m 4000
+4000 61 62 63 64 65 66 AA AA AA AA AA AA AA AA AA AA  abcdef..........
+4010 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4020 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4030 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4040 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4050 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4060 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4070 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4080 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+4090 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40A0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40B0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40C0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40D0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40E0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+40F0 AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA  ................
+>> sa 4000 4005
+Press any key to start transmission (and again at end)
+abcdef
+>> 
+````
 
 ## special (sp)
 
