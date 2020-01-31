@@ -1,6 +1,6 @@
 ### Overview
 
-The build environment for the project is based on Ubuntu 14.04
+The build environment for the project is based on Ubuntu 18.04
 
 If you try to do this on Windows, then good luck!
 
