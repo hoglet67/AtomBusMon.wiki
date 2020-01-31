@@ -9,9 +9,9 @@ There are several emulators implemented:
 These are supported on several hardware platforms:
 * godil_250 - GODIL 250
 * godil_500 - GODIL 500
-* lx9_jason - LX9 Core Board with Jason Flynn's level shifters shim
-* lx9_jason_flipped - LX9 Core Board with Jason Flynn's level shifters shim (rotated 180 degrees)
-* lx9_dave - LX9 Core Board with Dave's family of active level shifters (CPU specific adapters)
+* lx9_jason - LX9 Core Board (from eepizza) with Jason Flynn's level shifters shim
+* lx9_jason_flipped - LX9 Core Board (from eepizza) with Jason Flynn's level shifters shim (rotated 180 degrees)
+* lx9_dave - LX9 Core Board (from eepizza) with Dave's family of active level shifters (CPU specific adapters)
 
 ### Prerequisites
 
@@ -21,6 +21,7 @@ Clone the project:
 ```
 git clone --branch dev https://github.com/hoglet67/AtomBusMon.git
 ```
+Note: all the latest work is on the dev branch
 
 ### Building a single emulator
 ```
@@ -59,18 +60,6 @@ https://github.com/hoglet67/AtomBusMon/blob/master/firmware/AtomBusMon.c
 
 There is some use of conditional compilation to build a specific target:
 
-**#ifdef CPU_EMBEDDED**
-
-By undefining CPU_EMBEDDED it is possible to build a passive bus monitor that would work with a processor that was not socketed. This has only been done so far for the 6502 (ice6502mon).
-
-The functionality that is dropped in this mode is:
-* Access to the processor registers (regs)
-* Access to host memory (dis, fill, crc, mem, rdm, wrm, test)
-
-**#ifdef LCD**
-
-This includes extra code to display the current value of the address bus on an LCD. That functionality is not currently enabled in the Xilinx VHDL designs.
-
 **#ifdef CPU_6502**
 **#ifdef CPU_65C02**
 **#ifdef CPU_Z80**
@@ -79,3 +68,5 @@ This includes extra code to display the current value of the address bus on an L
 This makes customization specific to a target, for example:
 * Setting the emulator name
 * Enabling the IO specific commands for the Z80
+* Include the appropriate CPU registers display
+* Include the appropriate disassembler
