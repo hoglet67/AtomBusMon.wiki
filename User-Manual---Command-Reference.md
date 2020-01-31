@@ -305,7 +305,11 @@ This fills the Atom's screen memory with the character code for 'A'.
 
 ## flush (f)
 
-TODO
+This flushes the event FIFO.
+
+_Usage: f_
+
+It's useful if the event FIFO contains unwanted events (for example, because it has overflowed, or an incorrect watchpoint was set).
 
 ## help (he)
 
