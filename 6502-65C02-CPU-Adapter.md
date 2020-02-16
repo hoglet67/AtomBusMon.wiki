@@ -110,8 +110,13 @@ If you do omit U7, make sure to bridge the solder-jumper JP1
 
 ## FPGA Firmware
 
-Here is a link to a pre-release of the multi-boot firmware
-https://github.com/hoglet67/AtomBusMon/releases/tag/icemulti_1
+Here is a link to a current release package:
+https://github.com/hoglet67/AtomBusMon/releases/latest
+
+The multiboot firmware is in this zip at:
+```
+lx9_dave/icemulti/icemulti.mcs
+```
 
 This needs to be programmed into the FLASH on the eepizza board, so you'll need a Xilinx programming cable.
 
