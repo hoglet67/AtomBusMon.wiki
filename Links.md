@@ -27,6 +27,9 @@ Also gets mentioned in the CoCoCrew podcast [Episode 15](http://www.cococrew.org
 
 [Acorn I.C.E](http://chrisacorns.computinghistory.org.uk/docs/Acorn/Misc/Acorn_ComputerSystemsCatalog.pdf#page=28)
 
+[Apple II ICE by Bernard Tan 1984](http://phyweb.physics.nus.edu.sg/~phytanb/standalone.pdf)
+ - Tan, B T G and A K Tan, Standalone low-cost interface controller and emulator for the Apple II. Microprocessors and Microsystems, 8, no.2 (1984): 67-72. (United Kingdom).
+
 [Apple2ICE](http://www.classiccmp.org/cini/pdf/byte/Apple2ICE.pdf) - converts an Apple II into the host for an ICE
 
 [David Kelly's 6502 ICE](http://davidkel06.wix.com/davesprocessordesigns) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=8&t=1975)
