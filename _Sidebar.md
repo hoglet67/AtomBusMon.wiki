@@ -15,6 +15,7 @@ XC6SLX9 Mini Board (eepizza)
 
 Tutorials:
 * [[Programming the FPGA Board in iMPACT]]
+* [Programming the FPGA Board using OpenOCD on a Pi](https://github.com/hoglet67/Beeb1MHzBusFpga/wiki/Programming-the-FPGA-Board-using-OpenOCD-on-a-Pi)
 
 User Manual
 * [[Introduction|User Manual - Introduction]]
