@@ -41,7 +41,7 @@ Also gets mentioned in the CoCoCrew podcast [Episode 15](http://www.cococrew.org
 
 [I-Pal RICE65](https://www.digchip.com/data/018/018-00007-0-RICE65.pdf) - datasheet
 
-[Infotron Systems IF65](https://atarihq.com/danb/IF65.shtml]) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=1&t=4219)
+[Infotron Systems IF65](https://atarihq.com/danb/IF65.shtml) - see also [6502.org thread](http://forum.6502.org/viewtopic.php?f=1&t=4219)
 
 [Micetek Easypack 6502F](http://www.micetek.com/englishweb/product/new/EasyPack/Easypack6502F.htm)
 
